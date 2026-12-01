@@ -36,7 +36,7 @@
         <tbody>
         <?php foreach ($rows as $b): ?>
             <tr class="row-link" data-href="/admin/bookings/<?= (int) $b['id'] ?>">
-                <td class="text-nowrap"><a href="/admin/bookings/<?= (int) $b['id'] ?>" class="fw-medium"><?= e(format_date($b['starts_at'], 'D, M j, Y')) ?></a><br><span class="small text-muted"><?= e(format_time($b['starts_at']) . ' – ' . format_time($b['ends_at'])) ?></span></td>
+                <td class="text-nowrap"><a href="/admin/bookings/<?= (int) $b['id'] ?>" class="fw-medium"><?= e(format_date($b['starts_at'], 'D j M Y')) ?></a><br><span class="small text-muted"><?= e(format_time($b['starts_at']) . ' – ' . format_time($b['ends_at'])) ?></span></td>
                 <td><?= e($b['first_name'] . ' ' . $b['last_name']) ?><br><span class="small text-muted"><?= e($b['email']) ?></span></td>
                 <td><?= e($b['service_name']) ?><br><span class="small text-muted"><?= e(session_type_label($b['session_type'])) ?> · <?= (int) $b['participants'] ?> pax</span></td>
                 <td><?= e(location_type_label($b['location_type'])) ?><br><span class="small text-muted"><?= e($b['location_type'] === 'in_home' ? (string) $b['city'] : (string) $b['location_name']) ?></span></td>

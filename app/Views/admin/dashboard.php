@@ -2,7 +2,7 @@
 <div class="admin-page-head">
     <div>
         <h1 class="admin-h1">Good <?= (int) date('G') < 12 ? 'morning' : ((int) date('G') < 18 ? 'afternoon' : 'evening') ?>, <?= e(explode(' ', $admin['name'])[0]) ?></h1>
-        <p class="text-muted mb-0"><?= e(date('l, F j, Y')) ?></p>
+        <p class="text-muted mb-0"><?= e(date('l j F Y')) ?></p>
     </div>
     <?php if (Auth::hasRole('admin')): ?><a href="/admin/calendar" class="btn btn-primary"><?= icon('calendar') ?> Open calendar</a><?php endif; ?>
 </div>

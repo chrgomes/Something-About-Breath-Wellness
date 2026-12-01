@@ -231,13 +231,13 @@ final class BookingService
         if ($locationType === 'in_home') {
             $addrErrors = Validator::make($in, [
                 'address_line' => 'required|max:190', 'city' => 'required|max:100', 'postal_code' => 'required|postal',
-            ], ['address_line' => 'Street address', 'postal_code' => 'Postal code']);
+            ], ['address_line' => 'Street address', 'postal_code' => 'Postcode']);
             if ($addrErrors) {
                 return ['ok' => false, 'errors' => $addrErrors];
             }
             $address = trim((string) $in['address_line']);
             $city = trim((string) $in['city']);
-            $postal = strtoupper(trim((string) $in['postal_code']));
+            $postal = preg_replace('/\s+/', '', (string) $in['postal_code']);
             if (!self::postalAllowed($postal)) {
                 return ['ok' => false, 'errors' => ['postal_code' => 'Sorry — that address is outside the in-home service area. Studio or outdoor sessions may be an option, or get in touch to ask.']];
             }

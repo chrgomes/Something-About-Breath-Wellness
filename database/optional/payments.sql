@@ -13,7 +13,7 @@ CREATE TABLE payments (
   event_registration_id INT UNSIGNED NULL,
   kind                 ENUM('deposit','full','balance','cancellation_fee') NOT NULL,
   amount_cents         INT UNSIGNED NOT NULL,
-  currency             CHAR(3) NOT NULL DEFAULT 'CAD',
+  currency             CHAR(3) NOT NULL DEFAULT 'NZD',
   provider             VARCHAR(30) NOT NULL,             -- 'stripe', 'in_person', 'etransfer'
   provider_reference   VARCHAR(120) NULL,                -- e.g. Stripe Checkout Session / PaymentIntent ID
   status               ENUM('pending','succeeded','failed','refunded','partially_refunded','cancelled') NOT NULL DEFAULT 'pending',

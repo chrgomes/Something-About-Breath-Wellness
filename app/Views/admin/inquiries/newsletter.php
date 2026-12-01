@@ -2,7 +2,7 @@
     <div><h1 class="admin-h1">Newsletter subscribers</h1><p class="text-muted mb-0"><?= (int) $active ?> subscribed · <?= (int) $total ?> total</p></div>
     <a href="/admin/newsletter/export" class="btn btn-outline-secondary"><?= icon('download') ?> Export subscribed (CSV)</a>
 </div>
-<div class="help-note mb-3"><?= icon('info') ?> Export the list to your email marketing tool. Every email you send must include an unsubscribe link (Canada’s Anti-Spam Legislation, CASL) — the export includes a personal unsubscribe link for each subscriber.</div>
+<div class="help-note mb-3"><?= icon('info') ?> Export the list to your email marketing tool. Only email people who have consented, identify yourself, and include a working unsubscribe link in every email (New Zealand’s Unsolicited Electronic Messages Act 2007) — the export includes a personal unsubscribe link for each subscriber.</div>
 <div class="panel">
 <?php if (!$rows): ?><div class="empty-admin"><?= icon('mail') ?><p>No subscribers yet.</p></div><?php else: ?>
     <div class="table-responsive"><table class="table align-middle mb-0 admin-table">

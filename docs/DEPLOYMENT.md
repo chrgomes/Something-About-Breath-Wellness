@@ -47,7 +47,7 @@ Copy `config/config.example.php` → `config/config.php` and fill in:
 |---|---|
 | `app.env` / `app.debug` | `production` / `false` |
 | `app.url` | `https://www.yourdomain.ca` (no trailing slash; must match how the site is visited) |
-| `app.timezone` | e.g. `America/Toronto`, `America/Vancouver` |
+| `app.timezone` | `Pacific/Auckland` (covers all of New Zealand; daylight saving is automatic) |
 | `app.force_https` | `true` once SSL works |
 | `app.secret` | 64 random hex chars: `php -r "echo bin2hex(random_bytes(32));"` — **never change after launch** (it signs clients' booking links) |
 | `app.setup_key` | a random value, only while creating the first admin |

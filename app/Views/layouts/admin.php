@@ -57,7 +57,7 @@ $isActive = static function (string $href) use ($path): bool {
 };
 ?>
 <!doctype html>
-<html lang="en-CA">
+<html lang="en-NZ">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

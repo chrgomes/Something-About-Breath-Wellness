@@ -51,7 +51,7 @@ final class EventController extends Controller
         ];
         if ($event['price_cents'] !== null) {
             $jsonld['offers'] = [
-                '@type' => 'Offer', 'price' => number_format($event['price_cents'] / 100, 2, '.', ''), 'priceCurrency' => 'CAD',
+                '@type' => 'Offer', 'price' => number_format($event['price_cents'] / 100, 2, '.', ''), 'priceCurrency' => 'NZD',
                 'availability' => $spotsLeft > 0 ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
                 'url' => absolute_url('/events/' . $event['slug']),
             ];

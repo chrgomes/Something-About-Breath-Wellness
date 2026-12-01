@@ -67,7 +67,7 @@ $oldDays = array_map('strval', (array) old('weekdays', []));
                     <div class="row g-2">
                         <div class="col-md-4"><label class="form-label small" for="xk">Type</label>
                             <select class="form-select" id="xk" name="kind"><option value="unavailable">Unavailable (day off, vacation, holiday, blocked time)</option><option value="available"<?= old('kind') === 'available' ? ' selected' : '' ?>>Extra hours</option></select></div>
-                        <div class="col-md-8"><label class="form-label small" for="xl">Label (optional)</label><input class="form-control" id="xl" name="label" value="<?= e(old('label')) ?>" placeholder="e.g. Vacation, Statutory holiday, Teaching a retreat" maxlength="150"></div>
+                        <div class="col-md-8"><label class="form-label small" for="xl">Label (optional)</label><input class="form-control" id="xl" name="label" value="<?= e(old('label')) ?>" placeholder="e.g. Holiday, Public holiday (Waitangi Day, Matariki), Teaching a retreat" maxlength="150"></div>
                         <div class="col-6 col-md-3"><label class="form-label small" for="xs">From date</label><input type="date" class="form-control<?= invalid('start_date') ?>" id="xs" name="start_date" value="<?= e(old('start_date')) ?>"><?= field_error('start_date') ?></div>
                         <div class="col-6 col-md-3"><label class="form-label small" for="xe">To date</label><input type="date" class="form-control<?= invalid('end_date') ?>" id="xe" name="end_date" value="<?= e(old('end_date')) ?>"><?= field_error('end_date') ?></div>
                         <div class="col-6 col-md-2"><label class="form-label small" for="xst">From time</label><input type="time" class="form-control<?= invalid('start_time') ?>" id="xst" name="start_time" value="<?= e(old('start_time', '')) ?>" step="900"><?= field_error('start_time') ?></div>
@@ -84,7 +84,7 @@ $oldDays = array_map('strval', (array) old('weekdays', []));
                     <thead><tr><th scope="col">Dates</th><th scope="col">Time</th><th scope="col">Type</th><th scope="col">Label</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead>
                     <tbody><?php foreach ($exceptions as $x): ?>
                         <tr>
-                            <td class="text-nowrap"><?= e(format_date($x['start_date'], 'M j, Y')) ?><?= $x['end_date'] !== $x['start_date'] ? ' – ' . e(format_date($x['end_date'], 'M j, Y')) : '' ?></td>
+                            <td class="text-nowrap"><?= e(format_date($x['start_date'], 'j M Y')) ?><?= $x['end_date'] !== $x['start_date'] ? ' – ' . e(format_date($x['end_date'], 'j M Y')) : '' ?></td>
                             <td><?= $x['start_time'] ? e(format_time($x['start_time']) . '–' . format_time($x['end_time'])) : 'All day' ?></td>
                             <td><?= $x['kind'] === 'unavailable' ? '<span class="badge text-bg-secondary">Unavailable</span>' : '<span class="badge text-bg-success">Extra hours</span>' ?><?= $x['location_name'] ? '<br><span class="small text-muted">' . e($x['location_name']) . '</span>' : '' ?></td>
                             <td><?= e((string) $x['label']) ?></td>

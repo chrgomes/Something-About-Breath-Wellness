@@ -1,7 +1,7 @@
 <article>
     <?= App\Core\View::partial('partials/page-hero', [
         'title' => $post['title'],
-        'eyebrow' => ($post['category_name'] ?: 'Journal') . ' · ' . format_date($post['published_at'], 'F j, Y'),
+        'eyebrow' => ($post['category_name'] ?: 'Journal') . ' · ' . format_date($post['published_at'], 'j F Y'),
         'lead' => $post['excerpt'],
         'crumbs' => [['Home', '/'], ['Journal', '/journal'], [$post['title'], '/journal/' . $post['slug']]],
     ]) ?>
@@ -23,7 +23,7 @@
         <div class="row g-4">
             <?php foreach ($more as $p): ?>
             <div class="col-md-4"><article class="card post-card h-100"><div class="card-body">
-                <p class="eyebrow eyebrow--sm mb-2"><?= e(format_date($p['published_at'], 'M j, Y')) ?></p>
+                <p class="eyebrow eyebrow--sm mb-2"><?= e(format_date($p['published_at'], 'j M Y')) ?></p>
                 <h3 class="h5"><a href="/journal/<?= e($p['slug']) ?>" class="stretched-link-soft"><?= ph($p['title']) ?></a></h3>
             </div></article></div>
             <?php endforeach; ?>

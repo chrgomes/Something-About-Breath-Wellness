@@ -40,7 +40,7 @@ $days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     <div class="col-xl-3"><section class="panel h-100"><div class="panel__head"><h2 class="panel__title">Format</h2></div><?= $bar($byLocation, 'location_type', 'location_type_label') ?></section></div>
     <div class="col-xl-3"><section class="panel h-100"><div class="panel__head"><h2 class="panel__title">Busiest days</h2></div><?= $bar($byWeekday, 'd', static fn ($d) => $days[(int) $d]) ?></section></div>
     <div class="col-xl-6"><section class="panel h-100"><div class="panel__head"><h2 class="panel__title">Events</h2></div>
-        <ul class="list-unstyled mb-0"><?php foreach ($events as $ev): ?><li class="px-3 py-2 border-top d-flex justify-content-between"><span><?= e($ev['title']) ?> <span class="small text-muted">· <?= e(format_date($ev['starts_at'], 'M j')) ?></span></span><span><?= (int) $ev['taken'] ?>/<?= (int) $ev['capacity'] ?></span></li><?php endforeach; ?>
+        <ul class="list-unstyled mb-0"><?php foreach ($events as $ev): ?><li class="px-3 py-2 border-top d-flex justify-content-between"><span><?= e($ev['title']) ?> <span class="small text-muted">· <?= e(format_date($ev['starts_at'], 'j M')) ?></span></span><span><?= (int) $ev['taken'] ?>/<?= (int) $ev['capacity'] ?></span></li><?php endforeach; ?>
         <?php if (!$events): ?><li class="px-3 py-2 text-muted">No events in this period.</li><?php endif; ?></ul></section></div>
     <div class="col-xl-6"><section class="panel h-100"><div class="panel__head"><h2 class="panel__title">Inquiries by type</h2></div><?= $bar($inquiries, 'inquiry_type', static fn ($t) => App\Controllers\ContactController::TYPES[$t] ?? $t) ?></section></div>
 </div>

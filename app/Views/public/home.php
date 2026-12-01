@@ -5,6 +5,7 @@ use App\Services\Settings;
 $benefits = Settings::lines('home_benefits');
 $steps = Settings::lines('home_steps');
 $benefitIcons = ['moon', 'wind', 'leaf', 'heart', 'sun', 'sparkle'];
+$nzTones = ['pounamu', 'harbour', 'kowhai', 'pohutukawa'];
 ?>
 <!-- Hero -->
 <section class="hero" aria-labelledby="hero-title">
@@ -72,7 +73,7 @@ $benefitIcons = ['moon', 'wind', 'leaf', 'heart', 'sun', 'sparkle'];
             <?php foreach ($benefits as $i => $b): ?>
                 <div class="col-sm-6 col-lg-3 reveal">
                     <div class="feature">
-                        <span class="feature__icon"><?= icon($benefitIcons[$i % count($benefitIcons)]) ?></span>
+                        <span class="feature__icon feature__icon--<?= $nzTones[$i % 4] ?>"><?= icon($benefitIcons[$i % count($benefitIcons)]) ?></span>
                         <h3 class="feature__title"><?= e($b['title']) ?></h3>
                         <p class="feature__text"><?= e($b['text']) ?></p>
                     </div>
@@ -86,7 +87,7 @@ $benefitIcons = ['moon', 'wind', 'leaf', 'heart', 'sun', 'sparkle'];
 
 <!-- How it works -->
 <?php if ($steps): ?>
-<section class="section section--sand" aria-labelledby="steps-title">
+<section class="section section--pounamu" aria-labelledby="steps-title">
     <div class="container-xl">
         <div class="row g-5">
             <div class="col-lg-4">
@@ -197,7 +198,7 @@ $benefitIcons = ['moon', 'wind', 'leaf', 'heart', 'sun', 'sparkle'];
 
 <!-- Events -->
 <?php if ($events): ?>
-<section class="section section--ink" aria-labelledby="events-title">
+<section class="section section--pounamu-deep" aria-labelledby="events-title">
     <div class="container-xl">
         <div class="section-head">
             <div>

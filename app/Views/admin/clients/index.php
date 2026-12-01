@@ -30,7 +30,7 @@
                 <td><?= e($c['email']) ?><br><span class="small text-muted"><?= e((string) $c['phone']) ?></span></td>
                 <td><?= (int) $c['total_bookings'] ?><?= (int) $c['registrations'] ? ' <span class="small text-muted">+ ' . (int) $c['registrations'] . ' event</span>' : '' ?></td>
                 <td><?= (int) $c['upcoming'] ? '<span class="badge text-bg-success">' . (int) $c['upcoming'] . '</span>' : '<span class="text-muted">—</span>' ?></td>
-                <td class="small"><?= $c['last_booking_at'] ? e(format_date($c['last_booking_at'], 'M j, Y')) : '<span class="text-muted">—</span>' ?></td>
+                <td class="small"><?= $c['last_booking_at'] ? e(format_date($c['last_booking_at'], 'j M Y')) : '<span class="text-muted">—</span>' ?></td>
             </tr>
         <?php endforeach; ?>
         </tbody>

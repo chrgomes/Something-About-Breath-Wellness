@@ -69,7 +69,7 @@
     }
     function prettyDate(s) {
         var p = s.split('-');
-        return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+        return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-NZ', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     }
 
     // ------------------------------------------------------------------ step navigation
@@ -282,7 +282,7 @@
         var parts = state.month.split('-');
         var first = new Date(+parts[0], +parts[1] - 1, 1);
         var today = ymd(new Date());
-        $('[data-cal-title]').textContent = first.toLocaleDateString('en-CA', { month: 'long', year: 'numeric' });
+        $('[data-cal-title]').textContent = first.toLocaleDateString('en-NZ', { month: 'long', year: 'numeric' });
         $('[data-cal-prev]').disabled = state.month <= state.minMonth;
         $('[data-cal-next]').disabled = state.month >= state.maxMonth;
 
@@ -377,13 +377,14 @@
         if (state.location && state.location.type === 'in_home') {
             req.address_line = 'Street address';
             req.city = 'City';
-            req.postal_code = 'Postal code';
+            req.postal_code = 'Postcode';
         }
         Object.keys(req).forEach(function (k) {
             if (!form.elements[k].value.trim()) { errors[k] = req[k] + ' is required.'; }
         });
         if (!errors.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value.trim())) { errors.email = 'Enter a valid email address.'; }
         if (!errors.phone && (form.elements.phone.value.replace(/\D/g, '').length < 7)) { errors.phone = 'Enter a valid phone number.'; }
+        if (req.postal_code && !errors.postal_code && !/^\d{4}$/.test(form.elements.postal_code.value.trim())) { errors.postal_code = 'Enter a valid 4-digit New Zealand postcode.'; }
         ['first_name', 'last_name', 'email', 'phone', 'address_line', 'city', 'postal_code'].forEach(function (k) { setFieldError(k, errors[k]); });
         var keys = Object.keys(errors);
         if (keys.length) {

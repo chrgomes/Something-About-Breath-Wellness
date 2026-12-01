@@ -71,7 +71,7 @@ final class Validator
             'url' => filter_var($str, FILTER_VALIDATE_URL) && preg_match('#^https?://#i', $str) ? null : "$label must be a full web address starting with https://",
             'slug' => preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $str) ? null : "$label may contain only lowercase letters, numbers and hyphens.",
             'bool' => in_array($str, ['0', '1', 'on', 'true', 'false'], true) ? null : "$label is not valid.",
-            'postal' => preg_match('/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$|^\d{5}(-\d{4})?$/', $str) ? null : "Enter a valid postal code.",
+            'postal' => preg_match('/^\d{4}$/', $str) ? null : "Enter a valid 4-digit New Zealand postcode.",
             'array' => is_array($value) ? null : "$label is not valid.",
             'hexcolor' => preg_match('/^#[0-9a-f]{6}$/i', $str) ? null : "$label must be a colour like #7a8b6f.",
             default => throw new \LogicException("Unknown validation rule: $rule"),

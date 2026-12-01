@@ -23,7 +23,7 @@
                 <article class="card post-card h-100">
                     <a href="/journal/<?= e($p['slug']) ?>" class="post-card__media" tabindex="-1" aria-hidden="true"><?= picture($p['image_id'] ? (int) $p['image_id'] : null, '', 'post-card__img', true, ['mist', 'sand', 'blush'][$i % 3], '(min-width: 992px) 33vw, 100vw') ?></a>
                     <div class="card-body">
-                        <p class="eyebrow eyebrow--sm mb-2"><?= e($p['category_name'] ?: 'Journal') ?> · <time datetime="<?= e(date('Y-m-d', strtotime($p['published_at']))) ?>"><?= e(format_date($p['published_at'], 'M j, Y')) ?></time></p>
+                        <p class="eyebrow eyebrow--sm mb-2"><?= e($p['category_name'] ?: 'Journal') ?> · <time datetime="<?= e(date('Y-m-d', strtotime($p['published_at']))) ?>"><?= e(format_date($p['published_at'], 'j M Y')) ?></time></p>
                         <h2 class="h4"><a href="/journal/<?= e($p['slug']) ?>" class="stretched-link-soft"><?= ph($p['title']) ?></a></h2>
                         <p class="text-muted-soft mb-0"><?= e($p['excerpt'] ?: str_limit($p['content'], 140)) ?></p>
                     </div>

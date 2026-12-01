@@ -138,7 +138,7 @@ function cents_to_dollars(?int $cents): string
     return $cents === null ? '' : number_format($cents / 100, 2, '.', '');
 }
 
-function format_date(?string $value, string $format = 'l, F j, Y'): string
+function format_date(?string $value, string $format = 'l j F Y'): string
 {
     if (!$value) {
         return '';
@@ -154,7 +154,7 @@ function format_time(?string $value): string
 
 function format_datetime(?string $value): string
 {
-    return $value ? date('D, M j, Y · g:i a', strtotime($value)) : '';
+    return $value ? date('D j M Y · g:i a', strtotime($value)) : '';
 }
 
 function duration_label(int $minutes): string
@@ -229,7 +229,7 @@ function media_row(?int $mediaId): ?array
 
 /**
  * Responsive <img> for a media item, or a decorative placeholder when none is set.
- * $variant chooses the placeholder artwork (blush, sand, rose, mist).
+ * $variant chooses the placeholder artwork (blush, sand, rose, mist, pounamu, harbour).
  */
 function picture(?int $mediaId, string $alt = '', string $class = '', bool $lazy = true, string $variant = 'blush', string $sizes = '100vw'): string
 {

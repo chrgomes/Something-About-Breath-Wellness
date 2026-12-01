@@ -115,7 +115,7 @@ pending / confirmed / reschedule_requested ──cancel──▶ cancelled   (by
   rescheduling and accepting a proposal re-check against firm commitments and refuse overlaps (buffers included).
 - **Participants:** individual = 1, couples = 2, other types within the service's min/max. Per-person pricing
   multiplies; in-home adds the travel fee; quotes show "to be confirmed".
-- **In-home:** address required; optional postal-code prefix allow-list; optional minimum session length.
+- **In-home:** address required; 4-digit NZ postcode; optional postcode prefix allow-list; optional minimum session length.
 - **Client self-service** through a private link (HMAC token; only its hash is stored): cancel until the
   configured cut-off, request a reschedule, accept a proposed time.
 - **Events** are separate from private bookings: capacity checked under a row lock, optional waiting list,
@@ -133,6 +133,12 @@ pending / confirmed / reschedule_requested ──cancel──▶ cancelled   (by
   ivory; white text on it 6.1:1), deep `#8f1180` (hover), blush tints `#fdf6fb` `#fbecf7` `#f6d9ef` `#eaa9dc`, warm
   neutrals ivory `#fbf8f2`, cream `#f6f0e8`, sand `#ece3d6`, muted text `#5f565c` (6.7:1). The vivid pink is used
   sparingly so the site stays calm.
+- **New Zealand landscape accents** (secondary to the logo colours): pounamu green `#2f6b57` (deep `#1d4a3c`, tint
+  `#eaf3ee`), harbour blue `#1f5a78` (tint `#e9f1f6`), kōwhai gold `#e3a917` (decoration only; `#8a6200` for text,
+  tint `#fcf4dc`), pōhutukawa red `#b42531` (tint `#fbecec`). Used for feature icons, location tiles (in-home kōwhai,
+  studio harbour, outdoor pounamu), the "How sessions work" band, the workshops band, glows in the hero and CTA,
+  placeholder art, admin calendar chips, and a four-colour landscape stripe on the footer and admin sidebar.
+  Buttons, links and labels stay ink/magenta.
 - **Type:** no web fonts (no Google Fonts or other font downloads). Headings use a built-in classical serif stack (Iowan Old Style on Apple devices, Palatino on Windows, P052/URW Palladio on Linux, Georgia as fallback); body text uses each device's system font. Lining numerals; fluid sizes with `clamp()`.
 - **Shape & depth:** radii 10/18/28px, soft layered shadows, generous section spacing (`--space-section`).
 - **Components:** pill buttons, eyebrow labels, service/location/event cards, feature tiles, numbered steps,
@@ -158,9 +164,12 @@ pending / confirmed / reschedule_requested ──cancel──▶ cancelled   (by
 | CSV injection | Exports neutralise leading `= + - @` |
 | Spam | Honeypot fields, minimum time-on-form, rate limiting |
 
-## 8. Privacy (Canada)
+## 8. Privacy (New Zealand)
 
-Collect only what is needed (PIPEDA principles): booking/contact details, optional address for in-home sessions,
-explicit consent checkboxes (policies, contact, newsletter), analytics only after opt-in, hashed IPs only, CSV
-exports exclude private notes, newsletter export includes unsubscribe links (CASL). A future intake form for
-wellness information should be a separate, consent-based module with restricted access and a retention policy.
+The business operates in New Zealand: prices in NZD, time zone `Pacific/Auckland` (daylight saving handled
+automatically), 4-digit NZ postcodes, NZ date style ("Monday 7 December 2026"), `en-NZ` language tags.
+Following the Privacy Act 2020 information privacy principles: collect only what is needed (booking/contact details,
+optional address for in-home sessions), explicit consent checkboxes (policies, contact, newsletter), analytics only
+after opt-in, hashed IPs only, CSV exports exclude private notes. Newsletter exports include unsubscribe links, as the
+Unsolicited Electronic Messages Act 2007 requires. A future intake form for wellness information should be a separate,
+consent-based module with restricted access and a retention policy.

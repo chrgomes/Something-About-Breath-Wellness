@@ -2,7 +2,7 @@
 
 *Vulnerability & power through conscious connected breathwork.*
 
-A professional marketing website, request-to-book system and admin dashboard for an independent yoga and
+A professional marketing website, request-to-book system and admin dashboard for an independent New Zealand yoga and
 breathwork practitioner offering in-home, studio and outdoor sessions, groups, workshops and corporate wellness.
 
 **Stack:** PHP 8.1+ (8.2+ recommended) · MySQL 5.7+/8 or MariaDB 10.4+ · PDO · Bootstrap 5 (vendored) · vanilla JS.

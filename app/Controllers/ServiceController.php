@@ -57,7 +57,7 @@ final class ServiceController extends Controller
             'url' => absolute_url('/services/' . $service['slug']),
         ];
         if ($service['price_cents'] !== null && in_array($service['pricing_type'], ['fixed', 'per_person', 'starting'], true)) {
-            $jsonld['offers'] = ['@type' => 'Offer', 'price' => number_format($service['price_cents'] / 100, 2, '.', ''), 'priceCurrency' => 'CAD'];
+            $jsonld['offers'] = ['@type' => 'Offer', 'price' => number_format($service['price_cents'] / 100, 2, '.', ''), 'priceCurrency' => 'NZD'];
         }
 
         $this->view('public/service', [

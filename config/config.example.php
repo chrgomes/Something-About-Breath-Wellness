@@ -13,7 +13,7 @@ return [
         'env'      => 'production',          // 'production' or 'development'
         'debug'    => false,                 // never true in production: shows stack traces
         'url'      => 'https://www.example.com', // canonical base URL, no trailing slash
-        'timezone' => 'America/Toronto',     // business time zone; all booking times use it
+        'timezone' => 'Pacific/Auckland',    // business time zone (NZST/NZDT); all booking times use it
         'force_https' => true,               // redirect HTTP to HTTPS (needs SSL on the host)
         // One-time key required by /setup to create the first admin account.
         // Generate with:  php -r "echo bin2hex(random_bytes(24));"

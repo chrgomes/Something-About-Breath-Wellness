@@ -94,10 +94,11 @@ $request = static fn (array $over = []) => array_merge([
 ], $over);
 
 echo "\nValidation & security\n";
-test('validator: required, email, ranges', function () {
+test('validator: required, email, ranges, NZ postcodes', function () {
+    ok(isset(Validator::make(['p' => 'M4K 1A1'], ['p' => 'postal'])['p']), 'non-NZ postcode rejected');
     $e = Validator::make(['a' => '', 'b' => 'nope', 'c' => '5', 'd' => 'x'], ['a' => 'required', 'b' => 'email', 'c' => 'int|minval:1|maxval:4', 'd' => 'in:y,z']);
     eq(['a', 'b', 'c', 'd'], array_keys($e));
-    eq([], Validator::make(['p' => 'M4K 1A1', 't' => '09:30', 'm' => '85.50'], ['p' => 'postal', 't' => 'time', 'm' => 'money']));
+    eq([], Validator::make(['p' => '1010', 't' => '09:30', 'm' => '85.50'], ['p' => 'postal', 't' => 'time', 'm' => 'money']));
 });
 test('sanitizer strips scripts, handlers and javascript: links', function () {
     $out = HtmlSanitizer::clean('<p onclick="x()">Hi<script>alert(1)</script><a href="javascript:alert(1)">l</a><img src=x onerror=alert(1)></p><iframe src="//e"></iframe>');
@@ -187,7 +188,7 @@ test('when pending does not hold, a second request is allowed but cannot both be
     Settings::set('booking_pending_holds_slot', '1');
 });
 test('confirmed in-home booking applies the travel buffer', function () use ($svc, $request, $service, $day) {
-    $r = $svc->create($request(['location_type' => 'in_home', 'location_id' => null, 'time' => '14:00', 'address_line' => '1 Main St', 'city' => 'Toronto', 'postal_code' => 'M4K 1A1']), '127.0.0.1');
+    $r = $svc->create($request(['location_type' => 'in_home', 'location_id' => null, 'time' => '14:00', 'address_line' => '1 Main St', 'city' => 'Auckland', 'postal_code' => '1010']), '127.0.0.1');
     ok($r['ok'], json_encode($r));
     $slots = (new AvailabilityService())->slotsForDate($service, 'studio', 1, $day);
     ok(!in_array('13:00', $slots, true) && !in_array('15:00', $slots, true) && in_array('16:00', $slots, true), implode(',', $slots));
@@ -196,8 +197,8 @@ test('confirmed in-home booking applies the travel buffer', function () use ($sv
 test('in-home requires an address and respects postal prefixes', function () use ($svc, $request) {
     $r = $svc->create($request(['location_type' => 'in_home', 'location_id' => null, 'time' => '16:00']), '127.0.0.1');
     ok(isset($r['errors']['address_line']));
-    Settings::set('in_home_postal_prefixes', 'M5, M6');
-    $r = $svc->create($request(['location_type' => 'in_home', 'location_id' => null, 'time' => '16:00', 'address_line' => '1 Main', 'city' => 'T', 'postal_code' => 'M4K 1A1']), '127.0.0.1');
+    Settings::set('in_home_postal_prefixes', '06, 08');
+    $r = $svc->create($request(['location_type' => 'in_home', 'location_id' => null, 'time' => '16:00', 'address_line' => '1 Main', 'city' => 'T', 'postal_code' => '1010']), '127.0.0.1');
     ok(isset($r['errors']['postal_code']));
     Settings::set('in_home_postal_prefixes', '');
 });

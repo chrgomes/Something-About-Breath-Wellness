@@ -10,7 +10,7 @@
                 <div class="alert alert-warning" role="note"><strong>Template text.</strong> This page contains placeholder content that the business owner must review and customise before launch.</div>
             <?php endif; ?>
             <div class="prose prose--lg prose--article"><?= ph_html(App\Core\HtmlSanitizer::clean($page['content'])) ?></div>
-            <p class="small text-muted-soft mt-5">Last updated <?= e(format_date($page['updated_at'], 'F j, Y')) ?></p>
+            <p class="small text-muted-soft mt-5">Last updated <?= e(format_date($page['updated_at'], 'j F Y')) ?></p>
         </div></div>
     </div>
 </section>

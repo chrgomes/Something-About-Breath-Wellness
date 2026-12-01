@@ -10,7 +10,7 @@
     <div class="container-xl">
         <div class="location-section">
             <div class="location-section__head">
-                <span class="location-tile__icon"><?= icon('home') ?></span>
+                <span class="location-tile__icon location-tile__icon--home"><?= icon('home') ?></span>
                 <h2 id="in-home-title" class="display-title">In-home sessions</h2>
                 <p class="lead"><?= e(setting('in_home_intro')) ?></p>
             </div>
@@ -33,7 +33,7 @@
 <section class="section section--cream" id="studio" aria-labelledby="studio-title">
     <div class="container-xl">
         <div class="location-section__head">
-            <span class="location-tile__icon"><?= icon('studio') ?></span>
+            <span class="location-tile__icon location-tile__icon--studio"><?= icon('studio') ?></span>
             <h2 id="studio-title" class="display-title">Studio sessions</h2>
             <p class="lead"><?= e(setting('studio_intro')) ?></p>
         </div>
@@ -42,7 +42,7 @@
             <?php foreach ($studios as $l): ?>
             <div class="col-md-6">
                 <article class="card location-card h-100">
-                    <div class="location-card__media"><?= picture($l['image_id'] ? (int) $l['image_id'] : null, $l['name'], 'location-card__img', true, 'mist', '(min-width: 768px) 50vw, 100vw') ?></div>
+                    <div class="location-card__media"><?= picture($l['image_id'] ? (int) $l['image_id'] : null, $l['name'], 'location-card__img', true, 'harbour', '(min-width: 768px) 50vw, 100vw') ?></div>
                     <div class="card-body">
                         <h3 class="h4"><a href="/locations/<?= e($l['slug']) ?>"><?= ph($l['name']) ?></a></h3>
                         <?php if ($l['address_line']): ?><p class="meta-line"><?= icon('map-pin') ?><?= e(trim($l['address_line'] . ', ' . $l['city'], ', ')) ?></p><?php endif; ?>
@@ -63,7 +63,7 @@
 <section class="section" id="outdoor" aria-labelledby="outdoor-title">
     <div class="container-xl">
         <div class="location-section__head">
-            <span class="location-tile__icon"><?= icon('tree') ?></span>
+            <span class="location-tile__icon location-tile__icon--outdoor"><?= icon('tree') ?></span>
             <h2 id="outdoor-title" class="display-title">Outdoor sessions</h2>
             <p class="lead"><?= e(setting('outdoor_intro')) ?></p>
         </div>
@@ -78,7 +78,7 @@
             <?php foreach ($outdoors as $l): ?>
             <div class="col-md-6 col-lg-4">
                 <article class="card location-card h-100">
-                    <div class="location-card__media"><?= picture($l['image_id'] ? (int) $l['image_id'] : null, $l['name'], 'location-card__img', true, 'blush', '(min-width: 992px) 33vw, 100vw') ?></div>
+                    <div class="location-card__media"><?= picture($l['image_id'] ? (int) $l['image_id'] : null, $l['name'], 'location-card__img', true, 'pounamu', '(min-width: 992px) 33vw, 100vw') ?></div>
                     <div class="card-body">
                         <h4 class="h5"><a href="/locations/<?= e($l['slug']) ?>"><?= ph($l['name']) ?></a></h4>
                         <p class="text-muted-soft small mb-0"><?= e(str_limit($l['description'], 140)) ?></p>

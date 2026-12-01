@@ -3,7 +3,7 @@
     <div>
         <a href="/admin/clients" class="back-link"><?= icon('arrow-left') ?> Clients</a>
         <h1 class="admin-h1"><?= e($c['first_name'] . ' ' . $c['last_name']) ?></h1>
-        <p class="text-muted mb-0">Client #<?= (int) $c['id'] ?> · since <?= e(format_date($c['created_at'], 'F j, Y')) ?></p>
+        <p class="text-muted mb-0">Client #<?= (int) $c['id'] ?> · since <?= e(format_date($c['created_at'], 'j F Y')) ?></p>
     </div>
     <a href="/admin/bookings?client_id=<?= (int) $c['id'] ?>" class="btn btn-outline-secondary">All bookings</a>
 </div>
@@ -20,7 +20,7 @@
             <div class="panel__head"><h2 class="panel__title">Upcoming</h2></div>
             <?php if (!$upcoming): ?><p class="text-muted p-3 mb-0">No upcoming sessions.</p><?php else: ?>
             <ul class="agenda list-unstyled mb-0"><?php foreach ($upcoming as $b): ?>
-                <li><a class="agenda__item" href="/admin/bookings/<?= (int) $b['id'] ?>"><span class="agenda__time"><strong><?= e(date('M j', strtotime($b['starts_at']))) ?></strong><?= e(format_time($b['starts_at'])) ?></span><span class="agenda__body"><?= e($b['service_name']) ?> <?= status_badge($b['status']) ?></span></a></li>
+                <li><a class="agenda__item" href="/admin/bookings/<?= (int) $b['id'] ?>"><span class="agenda__time"><strong><?= e(date('j M', strtotime($b['starts_at']))) ?></strong><?= e(format_time($b['starts_at'])) ?></span><span class="agenda__body"><?= e($b['service_name']) ?> <?= status_badge($b['status']) ?></span></a></li>
             <?php endforeach; ?></ul>
             <?php endif; ?>
         </section>
@@ -31,7 +31,7 @@
             <div class="table-responsive"><table class="table table-sm table-hover align-middle mb-0">
                 <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Format</th><th scope="col">Status</th></tr></thead>
                 <tbody><?php foreach ($bookings as $b): ?>
-                    <tr class="row-link" data-href="/admin/bookings/<?= (int) $b['id'] ?>"><td><a href="/admin/bookings/<?= (int) $b['id'] ?>"><?= e(format_date($b['starts_at'], 'M j, Y')) ?></a></td><td><?= e($b['service_name']) ?></td><td><?= e(location_type_label($b['location_type'])) ?></td><td><?= status_badge($b['status']) ?></td></tr>
+                    <tr class="row-link" data-href="/admin/bookings/<?= (int) $b['id'] ?>"><td><a href="/admin/bookings/<?= (int) $b['id'] ?>"><?= e(format_date($b['starts_at'], 'j M Y')) ?></a></td><td><?= e($b['service_name']) ?></td><td><?= e(location_type_label($b['location_type'])) ?></td><td><?= status_badge($b['status']) ?></td></tr>
                 <?php endforeach; ?></tbody>
             </table></div>
             <?php endif; ?>
@@ -40,7 +40,7 @@
         <?php if ($registrations): ?>
         <section class="panel mb-4">
             <div class="panel__head"><h2 class="panel__title">Event registrations</h2></div>
-            <ul class="list-unstyled mb-0"><?php foreach ($registrations as $r): ?><li class="px-3 py-2 border-top"><?= e($r['title']) ?> · <?= e(format_date($r['starts_at'], 'M j, Y')) ?> <?= status_badge($r['status']) ?></li><?php endforeach; ?></ul>
+            <ul class="list-unstyled mb-0"><?php foreach ($registrations as $r): ?><li class="px-3 py-2 border-top"><?= e($r['title']) ?> · <?= e(format_date($r['starts_at'], 'j M Y')) ?> <?= status_badge($r['status']) ?></li><?php endforeach; ?></ul>
         </section>
         <?php endif; ?>
 
@@ -76,7 +76,7 @@
         <?php if ($inquiries): ?>
         <section class="panel">
             <div class="panel__head"><h2 class="panel__title">Messages</h2></div>
-            <ul class="list-unstyled mb-0 small"><?php foreach ($inquiries as $q): ?><li class="px-3 py-2 border-top"><a href="/admin/inquiries/<?= (int) $q['id'] ?>"><?= e($q['subject']) ?></a><br><span class="text-muted"><?= e(format_date($q['created_at'], 'M j, Y')) ?></span></li><?php endforeach; ?></ul>
+            <ul class="list-unstyled mb-0 small"><?php foreach ($inquiries as $q): ?><li class="px-3 py-2 border-top"><a href="/admin/inquiries/<?= (int) $q['id'] ?>"><?= e($q['subject']) ?></a><br><span class="text-muted"><?= e(format_date($q['created_at'], 'j M Y')) ?></span></li><?php endforeach; ?></ul>
         </section>
         <?php endif; ?>
     </div>

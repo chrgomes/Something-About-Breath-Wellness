@@ -45,7 +45,7 @@ a { text-underline-offset: .18em; }
     .admin-sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; background-color: var(--sidebar) !important; }
 }
 @media (max-width: 991.98px) { .admin-sidebar { --bs-offcanvas-bg: var(--sidebar); --bs-offcanvas-width: 280px; } }
-.admin-sidebar__brand { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.25rem 1rem; }
+.admin-sidebar__brand { border-top: 4px solid transparent; border-image: linear-gradient(90deg, #2f6b57 0 25%, #1f5a78 25% 50%, #e3a917 50% 75%, #b42531 75% 100%) 1; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.25rem 1rem; }
 .admin-brand { display: block; }
 .admin-brand img { width: 170px; height: auto; display: block; }
 .admin-brand:hover { color: #fff; }
@@ -161,11 +161,11 @@ a.stat-card:hover { border-color: var(--blush-300); transform: translateY(-2px);
 .admin-calendar__day.is-blocked { background: repeating-linear-gradient(135deg, #faf8f3, #faf8f3 6px, #f1ede4 6px, #f1ede4 12px); }
 .admin-calendar__num { font-size: .8rem; font-weight: 600; align-self: flex-start; padding: .05rem .4rem; border-radius: 999px; }
 .cal-chip { display: block; font-size: .72rem; line-height: 1.3; padding: .15rem .4rem; border-radius: 5px; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid; }
-.cal-chip--confirmed { background: #e7f1e3; color: #2f5a27; border-color: #4f8a43; }
+.cal-chip--confirmed { background: #eaf3ee; color: #1d4a3c; border-color: #2f6b57; }  /* pounamu */
 .cal-chip--pending { background: #fff4dc; color: #6b4e00; border-color: #d6a93b; }
 .cal-chip--completed { background: #eef0f2; color: #495057; border-color: #868e96; }
 .cal-chip--cancelled, .cal-chip--declined { background: #f5eded; color: #7a3b3b; border-color: #c48b8b; text-decoration: line-through; }
-.cal-chip--event { background: #e9eef7; color: #2d4a7a; border-color: #5b7fbf; }
+.cal-chip--event { background: #e9f1f6; color: #17465e; border-color: #1f5a78; }  /* harbour */
 .cal-chip--blocked { background: #efebe4; color: #6f6a60; border-color: #b5ab99; }
 .calendar-legend { display: flex; gap: .35rem; flex-wrap: wrap; }
 .calendar-legend .cal-chip { display: inline-block; }

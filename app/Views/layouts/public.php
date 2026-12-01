@@ -22,7 +22,7 @@ $ga = setting('analytics_ga4_id');
 $isActive = static fn (string $href) => $href === '/' ? $path === '/' : str_starts_with($path, $href);
 ?>
 <!doctype html>
-<html lang="en-CA">
+<html lang="en-NZ">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,7 +35,7 @@ $isActive = static fn (string $href) => $href === '/' ? $path === '/' : str_star
     <meta property="og:description" content="<?= e($seo['description']) ?>">
     <meta property="og:url" content="<?= e($seo['canonical']) ?>">
     <meta property="og:site_name" content="<?= e($seo['site_name']) ?>">
-    <meta property="og:locale" content="en_CA">
+    <meta property="og:locale" content="en_NZ">
     <?php if ($seo['image']): ?>
     <meta property="og:image" content="<?= e($seo['image']) ?>">
     <meta name="twitter:card" content="summary_large_image">
@@ -135,7 +135,8 @@ $isActive = static fn (string $href) => $href === '/' ? $path === '/' : str_star
                 <ul class="list-unstyled footer-contact">
                     <?php if ($em = setting('contact_email')): ?><li><?= icon('mail') ?><a href="mailto:<?= e($em) ?>"><?= e($em) ?></a></li><?php endif; ?>
                     <?php if ($ph = setting('contact_phone')): ?><li><?= icon('phone') ?><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $ph)) ?>"><?= e($ph) ?></a></li><?php endif; ?>
-                    <li><?= icon('map-pin') ?><span><?= ph(setting('city')) ?><?= setting('region') ? ', ' . e(setting('region')) : '' ?></span></li>
+                    <?php $cityName = trim(str_replace('[Placeholder]', '', setting('city'))); $region = setting('region'); ?>
+                    <li><?= icon('map-pin') ?><span><?= ph(setting('city')) ?><?= $region !== '' && strcasecmp($region, $cityName) !== 0 ? ', ' . e($region) : '' ?>, New Zealand</span></li>
                     <li><?= icon('clock') ?><span><?= e(setting('business_hours_text')) ?></span></li>
                 </ul>
             </div>

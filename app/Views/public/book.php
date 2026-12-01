@@ -102,7 +102,7 @@ $steps = ['Service', 'Session type', 'Location', 'Date & time', 'Your details', 
                                 <div class="row g-3">
                                     <div class="col-12"><label class="form-label" for="address_line">Street address (incl. unit)</label><input class="form-control" id="address_line" name="address_line" autocomplete="street-address" maxlength="190"></div>
                                     <div class="col-md-7"><label class="form-label" for="city">City</label><input class="form-control" id="city" name="city" autocomplete="address-level2" maxlength="100"></div>
-                                    <div class="col-md-5"><label class="form-label" for="postal_code">Postal code</label><input class="form-control" id="postal_code" name="postal_code" autocomplete="postal-code" maxlength="10"></div>
+                                    <div class="col-md-5"><label class="form-label" for="postal_code">Postcode</label><input class="form-control" id="postal_code" name="postal_code" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></div>
                                 </div>
                             </div>
                         </div>

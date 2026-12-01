@@ -22,6 +22,18 @@
     --muted: #5f565c;       /* 6.7:1 on ivory */
     --line: #e7ded3;
 
+    /* New Zealand landscape accents (secondary to the logo colours) */
+    --pounamu: #2f6b57;       /* greenstone green — 5.9:1 on ivory */
+    --pounamu-deep: #1d4a3c;  /* dark band background */
+    --pounamu-50: #eaf3ee;
+    --harbour: #1f5a78;       /* harbour / ocean blue — 7.1:1 on ivory */
+    --harbour-50: #e9f1f6;
+    --kowhai: #e3a917;        /* kōwhai gold — decoration only on light backgrounds */
+    --kowhai-text: #8a6200;   /* gold for text on light — 5.2:1 */
+    --kowhai-50: #fcf4dc;
+    --pohutukawa: #b42531;    /* pōhutukawa red — 6.1:1 on ivory */
+    --pohutukawa-50: #fbecec;
+
     --font-display: P052, "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
     /* Built-in fonts only (no web-font downloads). P052 = the Palatino design on Linux, listed first because Linux
        substitutes unknown names; Apple devices use Iowan Old Style / Palatino, Windows uses Palatino Linotype. */
@@ -176,7 +188,7 @@ main:focus { outline: none; }
 .img-placeholder--sand { background: radial-gradient(60% 50% at 70% 25%, rgba(255, 255, 255, .6), transparent 70%), radial-gradient(45% 45% at 20% 80%, rgba(176, 16, 159, .10), transparent 70%), linear-gradient(160deg, var(--cream), var(--beige)); }
 .img-placeholder--rose { background: radial-gradient(55% 45% at 30% 25%, rgba(255, 255, 255, .5), transparent 70%), radial-gradient(50% 50% at 75% 80%, rgba(241, 11, 244, .18), transparent 70%), linear-gradient(150deg, var(--cream), #e8cfd9); }
 .img-placeholder--mist { background: radial-gradient(60% 50% at 50% 20%, rgba(255, 255, 255, .7), transparent 70%), radial-gradient(45% 45% at 15% 85%, rgba(28, 25, 28, .08), transparent 70%), linear-gradient(180deg, #f4f1ee, #e2dcd8); }
-.img-placeholder--hero { min-height: 100%; background: radial-gradient(45% 55% at 78% 30%, rgba(241, 11, 244, .32), transparent 70%), radial-gradient(60% 60% at 10% 85%, rgba(176, 16, 159, .25), transparent 70%), linear-gradient(140deg, #141114 0%, #2a2128 55%, #3d2a39 100%); }
+.img-placeholder--hero { min-height: 100%; background: radial-gradient(45% 55% at 78% 30%, rgba(241, 11, 244, .32), transparent 70%), radial-gradient(55% 60% at 8% 88%, rgba(47, 107, 87, .55), transparent 70%), radial-gradient(40% 45% at 45% 105%, rgba(31, 90, 120, .45), transparent 70%), linear-gradient(140deg, #141114 0%, #2a2128 55%, #3d2a39 100%); }
 .img-placeholder--hero::before { width: 46vmax; left: auto; right: -6vmax; top: 6vmax; border-color: rgba(251, 248, 242, .2); }
 .img-placeholder--hero::after { width: 30vmax; left: auto; right: 2vmax; top: 14vmax; border-color: rgba(251, 248, 242, .18); background: rgba(251, 248, 242, .05); }
 .img-placeholder__hint {
@@ -222,6 +234,11 @@ main:focus { outline: none; }
 .section--ink .eyebrow { color: var(--brand); }
 .section--ink .event-card { background: rgba(251, 248, 242, .08); border-color: rgba(251, 248, 242, .2); color: var(--ivory); }
 .section--ink .event-card:hover { background: rgba(251, 248, 242, .16); }
+.section--pounamu { background: var(--pounamu-50); }
+.section--pounamu-deep { background: var(--pounamu-deep); color: var(--ivory); }
+.section--pounamu-deep .eyebrow { color: var(--kowhai); }
+.section--pounamu-deep .event-card { background: rgba(251, 248, 242, .08); border-color: rgba(251, 248, 242, .22); color: var(--ivory); }
+.section--pounamu-deep .event-card:hover { background: rgba(251, 248, 242, .16); }
 .section-head { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: flex-end; margin-bottom: 2.75rem; }
 .section-head__lead { max-width: 40rem; }
 .section-intro { max-width: 42rem; margin-bottom: 1rem; }
@@ -263,13 +280,14 @@ main:focus { outline: none; }
 
 .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
 .steps__item { display: flex; gap: 1.5rem; padding: 1.75rem; background: rgba(251, 248, 242, .7); border-radius: var(--radius); align-items: flex-start; }
-.steps__num { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--accent); min-width: 3rem; }
+.steps__num { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--pounamu); min-width: 3rem; }
 .steps__title { font-size: 1.45rem; margin-bottom: .25rem; }
 
 .location-tile { display: block; height: 100%; padding: 2.25rem 2rem; border-radius: var(--radius-lg); text-decoration: none; color: var(--ink); background: var(--cream); border: 1px solid var(--line); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
 .location-tile:hover { transform: translateY(-4px); box-shadow: var(--shadow); color: var(--ink); }
-.location-tile--studio { background: var(--blush-50); }
-.location-tile--outdoor { background: var(--sand); }
+.location-tile--home { background: var(--kowhai-50); }
+.location-tile--studio { background: var(--harbour-50); }
+.location-tile--outdoor { background: var(--pounamu-50); }
 .location-tile__icon { display: inline-grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #fffdf8; color: var(--accent); margin-bottom: 1.25rem; box-shadow: var(--shadow-sm); }
 .location-tile__icon .icon { width: 1.5rem; height: 1.5rem; }
 .location-tile__title { font-size: 1.8rem; }
@@ -358,7 +376,7 @@ main:focus { outline: none; }
 
 /* CTA band */
 .cta-band { padding: var(--space-section) 0 0; }
-.cta-band__inner { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: center; padding: clamp(2.5rem, 5vw, 4.5rem); border-radius: var(--radius-lg); color: var(--ivory); background: radial-gradient(60% 120% at 100% 0%, rgba(241, 11, 244, .35), transparent 60%), radial-gradient(50% 90% at 0% 100%, rgba(176, 16, 159, .25), transparent 60%), linear-gradient(135deg, #141114, var(--ink)); position: relative; overflow: hidden; }
+.cta-band__inner { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: center; padding: clamp(2.5rem, 5vw, 4.5rem); border-radius: var(--radius-lg); color: var(--ivory); background: radial-gradient(60% 120% at 100% 0%, rgba(241, 11, 244, .35), transparent 60%), radial-gradient(50% 90% at 0% 100%, rgba(47, 107, 87, .55), transparent 60%), linear-gradient(135deg, #141114, var(--ink)); position: relative; overflow: hidden; }
 .cta-band__inner .display-title { color: var(--ivory); }
 .cta-band__text { color: rgba(251, 248, 242, .88); max-width: 34rem; }
 
@@ -440,7 +458,7 @@ main:focus { outline: none; }
 .booking-ref { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: .05em; }
 
 /* ---------------------------------------------------------------- Footer */
-.site-footer { background: #171417; color: rgba(251, 248, 242, .8); padding: 5rem 0 2rem; margin-top: var(--space-section); font-size: .95rem; }
+.site-footer { background: #171417; position: relative; color: rgba(251, 248, 242, .8); padding: 5rem 0 2rem; margin-top: var(--space-section); font-size: .95rem; }
 .site-footer a { color: rgba(251, 248, 242, .85); text-decoration: none; }
 .site-footer a:hover { color: #fff; text-decoration: underline; }
 .brand--footer { color: var(--ivory); }
@@ -481,3 +499,19 @@ main:focus { outline: none; }
 @media print {
     .site-header, .site-footer, .cta-band, .cookie-banner { display: none !important; }
 }
+
+/* ---------------------------------------------------------------- New Zealand accents */
+.feature__icon--pounamu { background: var(--pounamu-50); color: var(--pounamu); }
+.feature__icon--harbour { background: var(--harbour-50); color: var(--harbour); }
+.feature__icon--kowhai { background: var(--kowhai-50); color: var(--kowhai-text); }
+.feature__icon--pohutukawa { background: var(--pohutukawa-50); color: var(--pohutukawa); }
+.location-tile--home .location-tile__icon, .location-tile__icon--home { color: var(--kowhai-text); }
+.location-tile--studio .location-tile__icon, .location-tile__icon--studio { color: var(--harbour); }
+.location-tile--outdoor .location-tile__icon, .location-tile__icon--outdoor { color: var(--pounamu); }
+#outdoor .info-block h3 .icon { color: var(--pounamu); }
+#in-home .info-block h3 .icon { color: var(--kowhai-text); }
+.img-placeholder--pounamu { background: radial-gradient(60% 50% at 30% 25%, rgba(255, 255, 255, .55), transparent 70%), radial-gradient(50% 50% at 75% 80%, rgba(47, 107, 87, .28), transparent 70%), linear-gradient(150deg, #f1f6f2, #cfe1d6); }
+.img-placeholder--harbour { background: radial-gradient(60% 50% at 70% 25%, rgba(255, 255, 255, .6), transparent 70%), radial-gradient(50% 50% at 20% 80%, rgba(31, 90, 120, .25), transparent 70%), linear-gradient(160deg, #f1f5f8, #cddde8); }
+/* Landscape stripe: pounamu · harbour · kōwhai · pōhutukawa */
+.nz-stripe, .site-footer::before { background: linear-gradient(90deg, var(--pounamu) 0 25%, var(--harbour) 25% 50%, var(--kowhai) 50% 75%, var(--pohutukawa) 75% 100%); }
+.site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; }

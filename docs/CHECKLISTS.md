@@ -11,9 +11,9 @@ Everything below is currently placeholder content and is editable in the admin �
 - [ ] **Verified** yoga/breathwork training and certifications (leave empty until verified) — *About page*
 - [ ] Real services: names, descriptions, durations, prices, session types, capacities, images, where bookable; untick "placeholder" — *Services*
 - [ ] Studio and outdoor locations (address, directions, parking, accessibility, photos) — *Locations*
-- [ ] In-home service area, postal prefixes, travel fee, outdoor weather policy — *Website content → Session locations*
-- [ ] Weekly hours, holidays and vacations — *Availability*; booking rules (notice, buffers, daily max) — *Settings → Booking rules*
-- [ ] Privacy policy, terms, booking & cancellation policies, wellness disclaimer **reviewed (ideally by a lawyer)**; untick "placeholder" — *Pages & policies*
+- [ ] In-home service area, postcode prefixes, travel fee, outdoor weather policy — *Website content → Session locations*
+- [ ] Weekly hours, holidays, vacations and NZ public holidays (incl. Waitangi Day, ANZAC Day, Matariki, regional anniversary day) — *Availability*; booking rules (notice, buffers, daily max) — *Settings → Booking rules*
+- [ ] Privacy policy (Privacy Act 2020), terms (Consumer Guarantees Act / Fair Trading Act), booking & cancellation policies, wellness disclaimer **reviewed (ideally by a NZ lawyer)**; confirm whether prices include GST; untick "placeholder" — *Pages & policies*
 - [ ] Delete placeholder testimonials; add real ones only with written client permission — *Testimonials*
 - [ ] FAQs, first journal post, workshops — *FAQs, Journal, Workshops & events*
 - [ ] Photos: natural-light images of practice, spaces, outdoors (≥1600px wide for hero), with alt text — *Media library*
@@ -37,7 +37,7 @@ Manual (repeat on desktop Chrome/Safari/Firefox, iPhone Safari, Android Chrome, 
 
 **Booking**
 - [ ] Successful request for each format (in-home, studio, outdoor) and session type
-- [ ] Missing/invalid fields; address required for in-home; postal prefix rejection
+- [ ] Missing/invalid fields; address required for in-home; non-NZ postcode and postcode-prefix rejection
 - [ ] Two browsers requesting the same time: second is refused (pending holds) or cannot be confirmed (not holding)
 - [ ] Days off / vacation / blocked hours hide times; extra hours add times; notice and window respected
 - [ ] Travel buffer around in-home bookings; published event blocks its time
