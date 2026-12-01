@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------
+# Apache configuration for the public web root (GoDaddy cPanel compatible)
+# ---------------------------------------------------------------
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Uncomment to force HTTPS at the server level (the app also redirects when force_https = true)
+    # RewriteCond %{HTTPS} !=on
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Optional: redirect www → apex (or swap to do the reverse). Keep consistent with app.url.
+    # RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    # RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+    # Block hidden files (.env, .git) and backup/config leftovers
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule \.(sql|log|ini|bak|sh|lock|dist|md)$ - [F,L,NC]
+
+    # Send everything that is not a real file to the front controller
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# If the whole project must live inside public_html, deny the private folders
+# (each also ships its own "Require all denied" .htaccess as a second layer).
+RedirectMatch 404 ^/(app|config|database|storage|cli|routes|tests|docs)(/|$)
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    <FilesMatch "\.(css|js|woff2?|svg|png|jpe?g|webp|gif|ico)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+
+# Limit request body size (bytes) — keeps uploads within the app limit (8 MB + overhead)
+LimitRequestBody 10485760
