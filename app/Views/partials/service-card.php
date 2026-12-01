@@ -1,7 +1,7 @@
 <?php /** @var array $s */ ?>
 <article class="card service-card h-100">
     <a href="/services/<?= e($s['slug']) ?>" class="service-card__media" tabindex="-1" aria-hidden="true">
-        <?= picture($s['image_id'] ? (int) $s['image_id'] : null, '', 'service-card__img', true, ['sage', 'sand', 'clay', 'mist'][((int) $s['id']) % 4], '(min-width: 992px) 33vw, 100vw') ?>
+        <?= picture($s['image_id'] ? (int) $s['image_id'] : null, '', 'service-card__img', true, ['blush', 'sand', 'rose', 'mist'][((int) $s['id']) % 4], '(min-width: 992px) 33vw, 100vw') ?>
     </a>
     <div class="card-body d-flex flex-column">
         <?php if (!empty($s['category_name'])): ?><p class="eyebrow eyebrow--sm mb-2"><?= e($s['category_name']) ?></p><?php endif; ?>

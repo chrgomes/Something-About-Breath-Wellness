@@ -16,7 +16,7 @@ $sections = [
             <div class="col-lg-5">
                 <div class="about-portrait sticky-lg-top">
                     <div class="framed-image">
-                        <?= picture((int) setting('about_photo_id') ?: null, 'Portrait of ' . trim(str_replace('[Placeholder]', '', $name)), 'framed-image__img', false, 'clay', '(min-width: 992px) 40vw, 100vw') ?>
+                        <?= picture((int) setting('about_photo_id') ?: null, 'Portrait of ' . trim(str_replace('[Placeholder]', '', $name)), 'framed-image__img', false, 'rose', '(min-width: 992px) 40vw, 100vw') ?>
                     </div>
                     <p class="signature mt-4 mb-0"><?= ph($name) ?></p>
                     <p class="text-muted-soft"><?= e(setting('tagline')) ?></p>

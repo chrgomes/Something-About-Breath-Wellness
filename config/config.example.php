@@ -49,7 +49,7 @@ return [
         'username'   => '',
         'password'   => '',
         'from_email' => 'hello@example.com',
-        'from_name'  => 'Your Practice Name',
+        'from_name'  => 'Something About Breath',
         'timeout'    => 15,
     ],
 

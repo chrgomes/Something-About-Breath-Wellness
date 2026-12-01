@@ -1,4 +1,6 @@
-# Wellness — Yoga & Breathwork Website and Booking Platform
+# Something About Breath — Website and Booking Platform
+
+*Vulnerability & power through conscious connected breathwork.*
 
 A professional marketing website, request-to-book system and admin dashboard for an independent yoga and
 breathwork practitioner offering in-home, studio and outdoor sessions, groups, workshops and corporate wellness.
@@ -6,7 +8,7 @@ breathwork practitioner offering in-home, studio and outdoor sessions, groups, w
 **Stack:** PHP 8.1+ (8.2+ recommended) · MySQL 5.7+/8 or MariaDB 10.4+ · PDO · Bootstrap 5 (vendored) · vanilla JS.
 No Composer, Node or Docker needed in production — built for GoDaddy shared hosting (cPanel, Apache).
 
-> Everything business-specific (name, services, prices, hours, locations, credentials, testimonials, policies)
+> The brand (name, tagline, logo, colours) is in place. Everything else business-specific (services, prices, hours, locations, credentials, testimonials, policies)
 > is **placeholder content**, clearly marked, and editable in the admin dashboard. No credentials,
 > testimonials or prices in this project are real.
 

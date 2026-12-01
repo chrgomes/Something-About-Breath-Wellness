@@ -4,7 +4,8 @@
 
 Everything below is currently placeholder content and is editable in the admin — nothing needs code changes.
 
-- [ ] Business name, practitioner name, tagline, logo, contact email/phone, city, service areas, social links — *Settings → Business details*
+- [x] Business name, tagline and logo (Something About Breath — supplied)
+- [ ] Practitioner name, contact email/phone, city, service areas, social links — *Settings → Business details*
 - [ ] Homepage headlines and text, hero and portrait photos — *Website content → Homepage*
 - [ ] Biography, background, philosophy, approach — *Website content → About page*
 - [ ] **Verified** yoga/breathwork training and certifications (leave empty until verified) — *About page*

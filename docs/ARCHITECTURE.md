@@ -123,9 +123,16 @@ pending / confirmed / reschedule_requested ──cancel──▶ cancelled   (by
 
 ## 6. Design system
 
-- **Palette:** ivory `#fbf8f2`, cream `#f4eee3`, sand `#e9dfcd`, beige `#d8c8ad`, sage 100/300/500/700
-  (`#e6eadf` `#b7c2a8` `#8a9a7b` `#56664b`), olive `#6b7550`, earth `#8b6b4e`, clay `#b98d6a`, text forest
-  `#2e3a2f`, muted `#5f655a` (≥ 6:1 on ivory). Buttons use sage-700 with white text (AA).
+- **Brand:** "Something About Breath — Vulnerability & power through conscious connected breathwork".
+  Logo files in `public/assets/images/brand/` were generated from the owner's logo: `logo.png` / `logo-light.png`
+  (full circular logo, transparent, for light/dark backgrounds), `wordmark.png` / `wordmark-light.png` (compact
+  header lockup without the circle and curved tagline, which are illegible at header size), favicons and
+  `og-default.jpg` (social sharing fallback). An uploaded "Replacement header logo" in Settings overrides the wordmark.
+- **Palette:** taken from the logo — ink `#1c191c` (text, primary buttons), logo magenta `#f10bf4` (decoration,
+  accents on dark backgrounds, 5.1:1 on ink), accent magenta `#b0109f` (eyebrows, links, icons on light — 5.8:1 on
+  ivory; white text on it 6.1:1), deep `#8f1180` (hover), blush tints `#fdf6fb` `#fbecf7` `#f6d9ef` `#eaa9dc`, warm
+  neutrals ivory `#fbf8f2`, cream `#f6f0e8`, sand `#ece3d6`, muted text `#5f565c` (6.7:1). The vivid pink is used
+  sparingly so the site stays calm.
 - **Type:** Cormorant Garamond (display, lining numerals) + DM Sans (body), fluid sizes with `clamp()`.
 - **Shape & depth:** radii 10/18/28px, soft layered shadows, generous section spacing (`--space-section`).
 - **Components:** pill buttons, eyebrow labels, service/location/event cards, feature tiles, numbered steps,

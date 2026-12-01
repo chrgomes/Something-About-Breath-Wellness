@@ -1,5 +1,5 @@
 <div class="minimal-card text-center">
-    <a href="/" class="brand justify-content-center mb-4"><span class="brand__mark" aria-hidden="true"><?= icon('leaf') ?></span></a>
+    <a href="/" class="d-inline-block mb-3"><img src="/assets/images/brand/logo.png" alt="Home" class="minimal-logo" width="1003" height="597"></a>
     <p class="eyebrow"><?= (int) $status ?></p>
     <h1 class="display-title h2"><?= e($pageTitle) ?></h1>
     <p class="text-muted-soft mt-3"><?= e($message ?? 'Something went wrong on our side. Please take a breath and try again in a moment.') ?></p>

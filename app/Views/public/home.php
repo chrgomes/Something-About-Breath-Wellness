@@ -161,7 +161,7 @@ $benefitIcons = ['moon', 'wind', 'leaf', 'heart', 'sun', 'sparkle'];
         <div class="row g-5 align-items-center">
             <div class="col-lg-5">
                 <div class="framed-image reveal">
-                    <?= picture((int) setting('home_about_image_id') ?: ((int) setting('about_photo_id') ?: null), 'Portrait of ' . trim(str_replace('[Placeholder]', '', setting('practitioner_name'))), 'framed-image__img', true, 'clay', '(min-width: 992px) 40vw, 100vw') ?>
+                    <?= picture((int) setting('home_about_image_id') ?: ((int) setting('about_photo_id') ?: null), 'Portrait of ' . trim(str_replace('[Placeholder]', '', setting('practitioner_name'))), 'framed-image__img', true, 'rose', '(min-width: 992px) 40vw, 100vw') ?>
                 </div>
             </div>
             <div class="col-lg-6 offset-lg-1">
@@ -197,11 +197,11 @@ $benefitIcons = ['moon', 'wind', 'leaf', 'heart', 'sun', 'sparkle'];
 
 <!-- Events -->
 <?php if ($events): ?>
-<section class="section section--sage" aria-labelledby="events-title">
+<section class="section section--ink" aria-labelledby="events-title">
     <div class="container-xl">
         <div class="section-head">
             <div>
-                <p class="eyebrow eyebrow--light">Workshops & classes</p>
+                <p class="eyebrow">Workshops &amp; classes</p>
                 <h2 id="events-title" class="display-title text-ivory"><?= e(setting('home_events_title')) ?></h2>
             </div>
             <a href="/events" class="link-arrow link-arrow--light">All events <?= icon('arrow-right') ?></a>

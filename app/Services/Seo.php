@@ -40,7 +40,7 @@ final class Seo
             $robots = 'noindex, nofollow';
         }
         $imageId = $m['image_id'] ?? null ?: (int) Settings::get('seo_og_image_id');
-        $image = $imageId ? media_url((int) $imageId) : null;
+        $image = ($imageId ? media_url((int) $imageId) : null) ?: '/assets/images/brand/og-default.jpg';
 
         $jsonld = $m['jsonld'] ?? [];
         if (!empty($m['breadcrumbs'])) {
@@ -105,9 +105,8 @@ final class Seo
         if ($areas !== '' && !is_placeholder_text($areas)) {
             $data['areaServed'] = array_values(array_filter(array_map('trim', explode(',', $areas))));
         }
-        if ($logo = media_url((int) Settings::get('logo_id'))) {
-            $data['logo'] = absolute_url($logo);
-        }
+        $data['logo'] = absolute_url(media_url((int) Settings::get('logo_id')) ?: '/assets/images/brand/logo.png');
+        $data['image'] = absolute_url('/assets/images/brand/og-default.jpg');
         $same = array_column(social_links(), 'url');
         if ($same) {
             $data['sameAs'] = $same;

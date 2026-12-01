@@ -229,9 +229,9 @@ function media_row(?int $mediaId): ?array
 
 /**
  * Responsive <img> for a media item, or a decorative placeholder when none is set.
- * $variant chooses the placeholder artwork (sage, sand, clay, mist).
+ * $variant chooses the placeholder artwork (blush, sand, rose, mist).
  */
-function picture(?int $mediaId, string $alt = '', string $class = '', bool $lazy = true, string $variant = 'sage', string $sizes = '100vw'): string
+function picture(?int $mediaId, string $alt = '', string $class = '', bool $lazy = true, string $variant = 'blush', string $sizes = '100vw'): string
 {
     $m = media_row($mediaId);
     if (!$m) {

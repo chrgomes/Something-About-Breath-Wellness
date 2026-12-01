@@ -15,7 +15,7 @@ $types = array_filter(explode(',', (string) $service['session_types']));
         <div class="row g-5">
             <div class="col-lg-7">
                 <div class="framed-image framed-image--wide mb-5">
-                    <?= picture($service['image_id'] ? (int) $service['image_id'] : null, $service['name'], 'framed-image__img', false, 'sage', '(min-width: 992px) 58vw, 100vw') ?>
+                    <?= picture($service['image_id'] ? (int) $service['image_id'] : null, $service['name'], 'framed-image__img', false, 'blush', '(min-width: 992px) 58vw, 100vw') ?>
                 </div>
                 <?php if ((int) $service['is_placeholder']): ?><p><span class="placeholder-badge">Placeholder service — replace text and price in the admin</span></p><?php endif; ?>
                 <div class="prose prose--lg"><?= ph_html(App\Core\HtmlSanitizer::clean($service['description'])) ?></div>

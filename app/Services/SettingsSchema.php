@@ -33,10 +33,10 @@ final class SettingsSchema
     {
         return [
             // ---------------- Business ----------------
-            'business_name' => ['business', 'Business name', 'text', '[Placeholder] Your Practice Name', 'Shown in the header, emails and search results.'],
+            'business_name' => ['business', 'Business name', 'text', 'Something About Breath', 'Used in page titles, emails and search results. The header shows the logo.'],
             'practitioner_name' => ['business', 'Practitioner name', 'text', '[Placeholder] Practitioner Name'],
-            'tagline' => ['business', 'Tagline', 'text', 'Yoga & breathwork for everyday balance'],
-            'logo_id' => ['business', 'Logo (optional)', 'image', '', 'If empty, the business name is shown as text.'],
+            'tagline' => ['business', 'Tagline', 'text', 'Vulnerability & power through conscious connected breathwork'],
+            'logo_id' => ['business', 'Replacement header logo (optional)', 'image', '', 'Leave empty to use the built-in Something About Breath logo. Use a wide, transparent PNG.'],
             'contact_email' => ['business', 'Public email', 'email', 'hello@example.com'],
             'contact_phone' => ['business', 'Public phone', 'tel', ''],
             'city' => ['business', 'City', 'text', '[Placeholder] Toronto'],
@@ -53,7 +53,7 @@ final class SettingsSchema
             'land_acknowledgement' => ['business', 'Land acknowledgement (optional)', 'textarea', ''],
 
             // ---------------- Homepage ----------------
-            'home_hero_eyebrow' => ['home', 'Hero: small heading', 'text', 'Yoga · Breathwork · Meditation'],
+            'home_hero_eyebrow' => ['home', 'Hero: small heading', 'text', 'Conscious connected breathwork · Yoga'],
             'home_hero_title' => ['home', 'Hero: headline', 'text', 'Come back to your breath. Come home to yourself.'],
             'home_hero_subtitle' => ['home', 'Hero: supporting text', 'textarea', 'Private and small-group yoga and breathwork sessions, guided with care — in your home, in the studio, or outside under an open sky.'],
             'home_hero_image_id' => ['home', 'Hero: image', 'image', '', 'A wide, calm photograph (at least 1600px wide).'],
@@ -132,10 +132,10 @@ final class SettingsSchema
             'notify_admin_email' => ['notifications', 'Send booking & inquiry notifications to', 'email', 'hello@example.com'],
             'notify_reply_to' => ['notifications', 'Reply-to address on client emails', 'email', ''],
             'email_footer' => ['notifications', 'Email footer text', 'textarea', 'You are receiving this email because you contacted us or requested a session.'],
-            'email_accent_color' => ['notifications', 'Email accent colour', 'text', '#6b7a5e'],
+            'email_accent_color' => ['notifications', 'Email accent colour', 'text', '#b0109f'],
 
             // ---------------- SEO ----------------
-            'seo_default_title' => ['seo', 'Default page title', 'text', 'Yoga & Breathwork Sessions'],
+            'seo_default_title' => ['seo', 'Default page title', 'text', 'Conscious Connected Breathwork & Yoga'],
             'seo_title_suffix' => ['seo', 'Title suffix', 'text', ''],
             'seo_default_description' => ['seo', 'Default meta description', 'textarea', 'Private and small-group yoga and breathwork sessions in your home, in the studio or outdoors. Beginner-friendly and personally guided.'],
             'seo_og_image_id' => ['seo', 'Default social sharing image', 'image', '', '1200 × 630 pixels works best.'],

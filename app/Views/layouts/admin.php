@@ -64,7 +64,7 @@ $isActive = static function (string $href) use ($path): bool {
     <meta name="robots" content="noindex, nofollow">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
     <title><?= e(($pageTitle ?? 'Admin') . ' · ' . $businessName) ?></title>
-    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <?= App\Core\View::partial('partials/head-icons') ?>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
     <link rel="stylesheet" href="<?= asset('vendor/bootstrap/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/admin.css') ?>">
@@ -74,7 +74,7 @@ $isActive = static function (string $href) use ($path): bool {
 <div class="admin-shell">
     <aside class="admin-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="adminNav" aria-label="Admin navigation">
         <div class="admin-sidebar__brand">
-            <a href="/admin" class="admin-brand"><span class="admin-brand__mark"><?= icon('leaf') ?></span><span><?= e($businessName) ?></span></a>
+            <a href="/admin" class="admin-brand" aria-label="<?= e($businessName) ?> — dashboard"><img src="/assets/images/brand/wordmark-light.png" alt="" width="993" height="276"></a>
             <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#adminNav" aria-label="Close menu"></button>
         </div>
         <nav class="admin-nav">

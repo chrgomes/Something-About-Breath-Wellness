@@ -46,8 +46,8 @@ $isActive = static fn (string $href) => $href === '/' ? $path === '/' : str_star
     <?php if ($v = setting('search_console_verification')): ?>
     <meta name="google-site-verification" content="<?= e($v) ?>">
     <?php endif; ?>
-    <meta name="theme-color" content="#f6f1e7">
-    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#fbf8f2">
+    <?= App\Core\View::partial('partials/head-icons') ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
@@ -65,18 +65,18 @@ $isActive = static fn (string $href) => $href === '/' ? $path === '/' : str_star
         <div class="container-xl">
             <a class="navbar-brand brand" href="/" aria-label="<?= e($businessName) ?> — home">
                 <?php if ($logo && ($logoUrl = media_url($logo))): ?>
-                    <img src="<?= e($logoUrl) ?>" alt="" class="brand__logo" height="44">
+                    <img src="<?= e($logoUrl) ?>" alt="" class="brand__logo">
                 <?php else: ?>
-                    <span class="brand__mark" aria-hidden="true"><?= icon('leaf') ?></span>
+                    <img src="/assets/images/brand/wordmark.png" alt="" class="brand__logo brand__logo--dark" width="993" height="276">
+                    <img src="/assets/images/brand/wordmark-light.png" alt="" class="brand__logo brand__logo--light" width="993" height="276">
                 <?php endif; ?>
-                <span class="brand__name"><?= e($businessName) ?></span>
             </a>
             <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteNav" aria-controls="siteNav" aria-label="Open menu">
                 <?= icon('menu') ?>
             </button>
             <div class="offcanvas offcanvas-end site-offcanvas" tabindex="-1" id="siteNav" aria-labelledby="siteNavLabel">
                 <div class="offcanvas-header">
-                    <span class="offcanvas-title brand__name" id="siteNavLabel"><?= e($businessName) ?></span>
+                    <span class="offcanvas-title" id="siteNavLabel"><img src="/assets/images/brand/wordmark.png" alt="<?= e($businessName) ?>" class="brand__logo" width="993" height="276"></span>
                     <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
                 </div>
                 <div class="offcanvas-body">
@@ -108,8 +108,7 @@ $isActive = static fn (string $href) => $href === '/' ? $path === '/' : str_star
         <div class="row g-5">
             <div class="col-lg-4">
                 <a class="brand brand--footer" href="/">
-                    <span class="brand__mark" aria-hidden="true"><?= icon('leaf') ?></span>
-                    <span class="brand__name"><?= e($businessName) ?></span>
+                    <img src="/assets/images/brand/logo-light.png" alt="<?= e($businessName) ?> — <?= e(setting('tagline')) ?>" class="footer-logo" width="1003" height="597" loading="lazy">
                 </a>
                 <p class="mt-3 footer-text"><?= e(setting('footer_text')) ?></p>
                 <?php if ($social = social_links()): ?>

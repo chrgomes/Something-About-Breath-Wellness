@@ -78,7 +78,7 @@
             <?php foreach ($outdoors as $l): ?>
             <div class="col-md-6 col-lg-4">
                 <article class="card location-card h-100">
-                    <div class="location-card__media"><?= picture($l['image_id'] ? (int) $l['image_id'] : null, $l['name'], 'location-card__img', true, 'sage', '(min-width: 992px) 33vw, 100vw') ?></div>
+                    <div class="location-card__media"><?= picture($l['image_id'] ? (int) $l['image_id'] : null, $l['name'], 'location-card__img', true, 'blush', '(min-width: 992px) 33vw, 100vw') ?></div>
                     <div class="card-body">
                         <h4 class="h5"><a href="/locations/<?= e($l['slug']) ?>"><?= ph($l['name']) ?></a></h4>
                         <p class="text-muted-soft small mb-0"><?= e(str_limit($l['description'], 140)) ?></p>

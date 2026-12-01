@@ -8,7 +8,7 @@
     <div class="container-xl">
         <div class="row g-5">
             <div class="col-lg-7">
-                <div class="framed-image framed-image--wide mb-4"><?= picture($loc['image_id'] ? (int) $loc['image_id'] : null, $loc['name'], 'framed-image__img', false, $loc['type'] === 'studio' ? 'mist' : 'sage') ?></div>
+                <div class="framed-image framed-image--wide mb-4"><?= picture($loc['image_id'] ? (int) $loc['image_id'] : null, $loc['name'], 'framed-image__img', false, $loc['type'] === 'studio' ? 'mist' : 'blush') ?></div>
                 <div class="prose prose--lg"><?= nl2p($loc['description']) ?></div>
                 <div class="row g-4 mt-2">
                     <?php foreach (['directions' => ['Directions', 'map-pin'], 'parking' => ['Parking', 'info'], 'amenities' => ['Amenities', 'sparkle'], 'accessibility' => ['Accessibility', 'users'], 'weather_notes' => ['Weather & season', 'sun']] as $k => [$label, $ic]): if (!$loc[$k]) continue; ?>
