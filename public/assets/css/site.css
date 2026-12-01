@@ -65,7 +65,7 @@
 }
 
 /* ---------------------------------------------------------------- Base */
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; overflow-x: clip; }  /* never scroll sideways (clip keeps sticky headers working) */
 body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; background: var(--ivory); font-variant-numeric: lining-nums; }
 h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 400; }  /* the heading serif is used at its regular weight */
 h1, h2, .display-title { font-family: var(--font-display); letter-spacing: -.01em; line-height: 1.1; }
@@ -135,14 +135,18 @@ main:focus { outline: none; }
 .link-arrow--light:hover { color: #fff; }
 
 /* ---------------------------------------------------------------- Header */
-.site-header { position: sticky; top: 0; z-index: 1030; background: rgba(251, 248, 242, .92); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid transparent; transition: background .3s, border-color .3s, box-shadow .3s; }
+.site-header { position: sticky; top: 0; z-index: 1030; background: rgba(251, 248, 242, .92); border-bottom: 1px solid transparent; transition: background .3s, border-color .3s, box-shadow .3s; }
+/* The frosted-glass blur sits on a background layer: a backdrop-filter on the header itself would make the hidden
+   mobile menu (position: fixed inside the header) stretch the page sideways on phones. */
+.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); pointer-events: none; }
 .site-header.is-scrolled { border-bottom-color: var(--line); box-shadow: var(--shadow-sm); }
 .site-header .navbar { padding: 1rem 0; }
-.site-header--overlay { position: fixed; left: 0; right: 0; background: transparent; backdrop-filter: none; }
+.site-header--overlay { position: fixed; left: 0; right: 0; background: transparent; }
+.site-header--overlay:not(.is-scrolled)::before { display: none; }
 .site-header--overlay:not(.is-scrolled) .brand, .site-header--overlay:not(.is-scrolled) .nav-link, .site-header--overlay:not(.is-scrolled) .nav-toggle { color: var(--ivory); }
 .site-header--overlay:not(.is-scrolled) .nav-link.active::after { background: var(--ivory); }
 .site-header--overlay:not(.is-scrolled) .btn-primary { --bs-btn-bg: var(--ivory); --bs-btn-border-color: var(--ivory); --bs-btn-color: var(--ink); --bs-btn-hover-bg: #fff; --bs-btn-hover-color: var(--ink); }
-.site-header--overlay.is-scrolled { background: rgba(251, 248, 242, .95); backdrop-filter: saturate(140%) blur(10px); }
+.site-header--overlay.is-scrolled { background: rgba(251, 248, 242, .95); }
 
 .brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); text-decoration: none; }
 .brand:hover { color: var(--ink); }
@@ -519,3 +523,9 @@ main:focus { outline: none; }
 /* Payments */
 .payment-panel .pay-btn { padding: .8rem 1.2rem; }
 .payment-panel .icon { color: var(--pounamu); }
+
+/* Phones: 16px side margins, and keep wide row gutters inside the container so nothing overflows sideways */
+@media (max-width: 767.98px) {
+    .container-xl { --bs-gutter-x: 2rem; }
+    .g-5, .gx-5 { --bs-gutter-x: 2rem; }
+}
