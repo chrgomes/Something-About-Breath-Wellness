@@ -44,6 +44,12 @@ Emails in development are written to `storage/logs/mail.log`.
 php tests/run.php     # 39 tests against a separate "<db>_test" database (wiped each run)
 ```
 
+## Screenshots
+
+See [screenshots/](screenshots/README.md) for the public website, mobile views, client pages and emails, and the admin dashboard.
+
+![Homepage](screenshots/public/01-home-hero.png)
+
 ## Documentation
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — implementation plan, directory structure, ERD, booking rules, design system, security model

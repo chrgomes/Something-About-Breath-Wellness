@@ -17,7 +17,8 @@ In cPanel → **Select PHP Version** (or MultiPHP Manager), choose 8.2+ and tick
 └── public_html/           ← upload the CONTENTS of public/ here (index.php, .htaccess, assets/, uploads/)
 ```
 
-1. Upload with SFTP/FTP or cPanel File Manager (zip → upload → Extract).
+1. Upload with SFTP/FTP or cPanel File Manager (zip → upload → Extract). The `screenshots/`, `docs/` and `tests/`
+   folders are documentation and don't need to be uploaded.
 2. Edit `public_html/index.php` and set:
    ```php
    $appRoot = '/home/USERNAME/wellness_app';

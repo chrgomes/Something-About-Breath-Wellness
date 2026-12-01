@@ -27,7 +27,7 @@ DirectoryIndex index.php
 
 # If the whole project must live inside public_html, deny the private folders
 # (each also ships its own "Require all denied" .htaccess as a second layer).
-RedirectMatch 404 ^/(app|config|database|storage|cli|routes|tests|docs)(/|$)
+RedirectMatch 404 ^/(app|config|database|storage|cli|routes|tests|docs|screenshots)(/|$)
 
 <IfModule mod_headers.c>
     Header always set X-Content-Type-Options "nosniff"
