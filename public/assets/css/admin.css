@@ -6,8 +6,8 @@
     --blush-50: #fdf6fb; --blush-100: #fbecf7; --blush-300: #eaa9dc;
     --brand: #f10bf4; --accent: #b0109f; --accent-deep: #8f1180; --accent-soft: #d95fc8;
     --ink: #1c191c; --muted: #5f565c; --sidebar: #171417;
-    --font-display: "Cormorant Garamond", Georgia, serif;
-    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display: P052, "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --bs-body-font-family: var(--font-body);
     --bs-body-color: var(--ink);
     --bs-body-bg: #f7f3ee;
@@ -18,7 +18,7 @@
     --bs-focus-ring-color: rgba(176, 16, 159, .3);
 }
 body { -webkit-font-smoothing: antialiased; }
-/* Cormorant defaults to old-style figures (1 looks like I): use lining numerals everywhere. */
+/* Some serif fonts default to old-style figures (1 can look like I): use lining numerals everywhere. */
 body, .admin-h1, .stat-card__value, .admin-brand { font-variant-numeric: lining-nums; }
 .icon { width: 1.1em; height: 1.1em; vertical-align: -.17em; flex-shrink: 0; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -69,7 +69,7 @@ a { text-underline-offset: .18em; }
 @media (min-width: 1200px) { .admin-content { padding: 2rem 2.5rem 4rem; } }
 
 .admin-page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
-.admin-h1 { font-family: var(--font-display); font-weight: 600; font-size: 2.1rem; margin: 0; line-height: 1.15; }
+.admin-h1 { font-family: var(--font-display); font-weight: 400; font-size: 2.1rem; margin: 0; line-height: 1.15; }
 .back-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; text-decoration: none; margin-bottom: .35rem; }
 
 /* Panels */
@@ -101,7 +101,7 @@ a { text-underline-offset: .18em; }
 /* Stats */
 .stat-card { display: flex; flex-direction: column; padding: 1.1rem 1.2rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); height: 100%; transition: border-color .2s, transform .2s; }
 a.stat-card:hover { border-color: var(--blush-300); transform: translateY(-2px); color: var(--ink); }
-.stat-card__value { font-family: var(--font-display); font-size: 2.1rem; font-weight: 600; line-height: 1; }
+.stat-card__value { font-family: var(--font-display); font-size: 2.1rem; font-weight: 400; line-height: 1; }
 .stat-card__label { font-size: .82rem; color: var(--muted); margin-top: .35rem; }
 .stat-card--warning { border-color: #f0d58c; background: #fffaf0; }
 .stat-card--info { border-color: #b6d4e3; background: #f4f9fc; }
@@ -201,3 +201,6 @@ a.stat-card:hover { border-color: var(--blush-300); transform: translateY(-2px);
 .admin-h1 .status-badge, .admin-h1 .badge { font-family: var(--font-body); font-size: .8rem; vertical-align: middle; }
 
 .minimal-logo { width: 200px; max-width: 70%; height: auto; }
+
+/* Bootstrap heading classes default to weight 500; the system heading serif only has regular/bold. */
+.admin-h1, .h1, .h2, .h3, .h4 { font-weight: 400; }

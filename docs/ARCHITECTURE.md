@@ -133,7 +133,7 @@ pending / confirmed / reschedule_requested ──cancel──▶ cancelled   (by
   ivory; white text on it 6.1:1), deep `#8f1180` (hover), blush tints `#fdf6fb` `#fbecf7` `#f6d9ef` `#eaa9dc`, warm
   neutrals ivory `#fbf8f2`, cream `#f6f0e8`, sand `#ece3d6`, muted text `#5f565c` (6.7:1). The vivid pink is used
   sparingly so the site stays calm.
-- **Type:** Cormorant Garamond (display, lining numerals) + DM Sans (body), fluid sizes with `clamp()`.
+- **Type:** no web fonts (no Google Fonts or other font downloads). Headings use a built-in classical serif stack (Iowan Old Style on Apple devices, Palatino on Windows, P052/URW Palladio on Linux, Georgia as fallback); body text uses each device's system font. Lining numerals; fluid sizes with `clamp()`.
 - **Shape & depth:** radii 10/18/28px, soft layered shadows, generous section spacing (`--space-section`).
 - **Components:** pill buttons, eyebrow labels, service/location/event cards, feature tiles, numbered steps,
   framed images, testimonials, accordion FAQ, CTA band, choice cards, calendar, slot grid, notice cards.

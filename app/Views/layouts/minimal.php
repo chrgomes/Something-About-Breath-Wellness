@@ -7,7 +7,6 @@
     <meta name="robots" content="noindex, nofollow">
     <title><?= e($pageTitle ?? 'Admin') ?></title>
     <?= App\Core\View::partial('partials/head-icons') ?>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
     <link rel="stylesheet" href="<?= asset('vendor/bootstrap/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/site.css') ?>">
 </head>

@@ -48,9 +48,6 @@ $isActive = static fn (string $href) => $href === '/' ? $path === '/' : str_star
     <?php endif; ?>
     <meta name="theme-color" content="#fbf8f2">
     <?= App\Core\View::partial('partials/head-icons') ?>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
     <link rel="stylesheet" href="<?= asset('vendor/bootstrap/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/site.css') ?>">
     <?php foreach ($seo['jsonld'] as $ld): if ($ld): ?>
