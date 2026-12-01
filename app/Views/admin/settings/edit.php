@@ -14,6 +14,26 @@ $map = ['text' => 'text', 'textarea' => 'textarea', 'html' => 'html', 'email' =>
     <?php foreach ($tabs as $k => $t): ?><li class="nav-item"><a class="nav-link<?= $k === $group ? ' active' : '' ?>" href="/admin/settings/<?= e($k) ?>"<?= $k === $group ? ' aria-current="page"' : '' ?>><?= e($t['title']) ?></a></li><?php endforeach; ?>
 </ul>
 
+<?php if (!empty($payments)): ?>
+<section class="panel mb-4">
+    <div class="panel__head"><h2 class="panel__title">Payment providers (keys in config/config.php)</h2></div>
+    <div class="panel__body">
+        <div class="row g-3">
+        <?php foreach ($payments as $k => $g): ?>
+            <div class="col-md-6"><div class="choice-box h-100">
+                <h3 class="h6 mb-2"><?= e($g['label']) ?> <?= $k === 'stripe' ? '<span class="badge text-bg-light border">Main</span>' : '<span class="badge text-bg-light border">Second option</span>' ?></h3>
+                <p class="small mb-1">API keys: <?= $g['configured'] ? '<strong class="text-success">set</strong> · mode <strong>' . e($g['mode']) . '</strong>' : '<strong class="text-danger">missing</strong>' ?></p>
+                <p class="small mb-1">Webhook <?= $k === 'stripe' ? 'signing secret' : 'ID' ?>: <?= $g['webhook_secret'] ? '<strong class="text-success">set</strong>' : '<strong class="text-danger">missing</strong>' ?></p>
+                <p class="small mb-0">Webhook URL: <code class="user-select-all"><?= e($g['webhook']) ?></code></p>
+                <?php if ($g['configured'] && $g['mode'] === 'test'): ?><p class="small text-warning-emphasis mt-2 mb-0">Test mode — no real money moves. Switch to live keys at launch.</p><?php endif; ?>
+            </div></div>
+        <?php endforeach; ?>
+        </div>
+        <p class="small text-muted mt-3 mb-0">Stripe webhook events: <code>checkout.session.completed</code>, <code>checkout.session.async_payment_succeeded</code>, <code>checkout.session.expired</code>, <code>charge.refunded</code>. PayPal webhook events: <code>PAYMENT.CAPTURE.COMPLETED</code>, <code>PAYMENT.CAPTURE.REFUNDED</code>, <code>PAYMENT.CAPTURE.DENIED</code>. Step-by-step setup: docs/PAYMENTS.md.</p>
+    </div>
+</section>
+<?php endif; ?>
+
 <?php if ($mail): ?>
 <section class="panel mb-4">
     <div class="panel__head"><h2 class="panel__title">Email delivery (from config/config.php)</h2></div>

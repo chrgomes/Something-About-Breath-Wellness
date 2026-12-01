@@ -10,6 +10,7 @@ use App\Core\RateLimiter;
 use App\Core\Session;
 use App\Services\EventService;
 use App\Services\Seo;
+use App\Services\Payments\PaymentService;
 
 final class EventController extends Controller
 {
@@ -74,6 +75,43 @@ final class EventController extends Controller
         ]);
     }
 
+    public function registration(string $reference): void
+    {
+        $r = $this->authorisedRegistration($reference);
+        $event = EventService::find((int) $r['event_id']);
+        $this->view('public/registration', [
+            'r' => $r,
+            'event' => $event,
+            'token' => (string) $this->request->query('t'),
+            'pay' => BookingController::paymentPanel('registration', (int) $r['id']),
+            'seo' => Seo::build(['title' => 'Your registration ' . $r['reference'], 'robots' => 'noindex, nofollow']),
+        ]);
+    }
+
+    public function pay(string $reference): void
+    {
+        $r = $this->authorisedRegistration($reference);
+        if (!RateLimiter::attempt('pay:' . ip_hash($this->request->ip()), 10, 600)) {
+            throw new HttpException(429);
+        }
+        $result = (new PaymentService())->startCheckout('registration', (int) $r['id'], $this->request->str('provider'));
+        if ($result['ok']) {
+            redirect($result['url']);
+        }
+        Session::flash('error', $result['error']);
+        redirect(EventService::manageUrl($reference));
+    }
+
+    private function authorisedRegistration(string $reference): array
+    {
+        header('X-Robots-Tag: noindex');
+        if (!RateLimiter::attempt('manage:' . ip_hash($this->request->ip()), 60, 600)) {
+            throw new HttpException(429);
+        }
+        return EventService::findRegistrationByToken($reference, (string) $this->request->input('t', ''))
+            ?? throw new HttpException(404, 'This registration link is not valid. Please use the link from your email.');
+    }
+
     public function register(string $slug): void
     {
         $row = Database::fetch("SELECT id FROM events WHERE slug = ? AND status = 'published'", [$slug]);
@@ -96,7 +134,7 @@ final class EventController extends Controller
             Session::flash('old', $this->request->all());
             redirect('/events/' . $slug . '#register');
         }
-        Session::flash('registered', ['status' => $result['status'], 'reference' => $result['reference']]);
+        Session::flash('registered', ['status' => $result['status'], 'reference' => $result['reference'], 'url' => EventService::manageUrl($result['reference'])]);
         redirect('/events/' . $slug . '#register');
     }
 }

@@ -19,6 +19,10 @@ $base['db']['name'] = getenv('TEST_DB') ?: $base['db']['name'] . '_test';
 $base['mail']['driver'] = 'log';
 $base['app']['url'] = 'http://test.local';
 $base['app']['secret'] = str_repeat('ab', 32);
+$base['payments'] = [
+    'stripe' => ['secret_key' => 'sk_test_fake', 'webhook_secret' => 'whsec_test_secret'],
+    'paypal' => ['mode' => 'sandbox', 'client_id' => 'pp_client', 'client_secret' => 'pp_secret', 'webhook_id' => 'WH-TEST'],
+];
 $tmp = APP_ROOT . '/storage/cache/test-config.php';
 file_put_contents($tmp, '<?php return ' . var_export($base, true) . ';');
 putenv('WELLNESS_CONFIG=' . $tmp);
@@ -277,6 +281,213 @@ test('registration respects capacity and falls back to the waiting list', functi
 test('closed registration is refused', function () use ($day) {
     $id = Database::insert('events', ['title' => 'Closed', 'slug' => 'cl-' . uniqid(), 'starts_at' => "$day 18:00:00", 'ends_at' => "$day 19:00:00", 'status' => 'published', 'capacity' => 3, 'registration_open' => 0]);
     ok(!(new EventService())->register(EventService::find($id), ['first_name' => 'A', 'last_name' => 'B', 'email' => 'z@example.org', 'participants' => 1, 'accept_policies' => '1'])['ok']);
+});
+
+
+// ---------------------------------------------------------------- Payments
+/** Fake Stripe/PayPal API: answers like the real REST APIs, records every request. */
+final class FakePaymentApi implements App\Services\Payments\HttpClient
+{
+    public array $requests = [];
+    public int $amount = 0;
+    public int $n = 0;
+    public bool $paid = true;
+    public function request(string $method, string $url, array $headers = [], ?string $body = null): array
+    {
+        $this->requests[] = compact('method', 'url', 'headers', 'body');
+        $ok = fn (array $j, int $st = 200) => ['status' => $st, 'body' => json_encode($j), 'json' => $j];
+        if (str_contains($url, 'api.stripe.com/v1/checkout/sessions') && $method === 'POST') {
+            parse_str((string) $body, $f);
+            $this->amount = (int) $f['line_items'][0]['price_data']['unit_amount'];
+            $id = 'cs_test_' . (++$this->n);
+            return $ok(['id' => $id, 'url' => 'https://checkout.stripe.com/c/pay/' . $id]);
+        }
+        if (str_contains($url, 'api.stripe.com/v1/checkout/sessions/') && $method === 'GET') {
+            return $ok(['payment_status' => $this->paid ? 'paid' : 'unpaid', 'status' => 'complete', 'amount_total' => $this->amount,
+                'payment_intent' => ['id' => 'pi_' . $this->n, 'latest_charge' => ['receipt_url' => 'https://pay.stripe.com/receipts/x']],
+                'customer_details' => ['email' => 'payer@example.org']]);
+        }
+        if (str_contains($url, 'api.stripe.com/v1/refunds')) {
+            return $ok(['id' => 're_' . (++$this->n), 'status' => 'succeeded']);
+        }
+        if (str_contains($url, '/v1/oauth2/token')) {
+            return $ok(['access_token' => 'A21-token']);
+        }
+        if (str_ends_with($url, '/v2/checkout/orders')) {
+            $j = json_decode((string) $body, true);
+            $this->amount = (int) round($j['purchase_units'][0]['amount']['value'] * 100);
+            $id = 'ORDER' . (++$this->n);
+            return $ok(['id' => $id, 'links' => [['rel' => 'payer-action', 'href' => 'https://www.sandbox.paypal.com/checkoutnow?token=' . $id]]], 201);
+        }
+        if (str_contains($url, '/capture')) {
+            return $ok(['status' => 'COMPLETED', 'payer' => ['email_address' => 'buyer@example.org'], 'purchase_units' => [['payments' => ['captures' => [
+                ['id' => 'CAP' . $this->n, 'status' => 'COMPLETED', 'amount' => ['value' => number_format($this->amount / 100, 2, '.', ''), 'currency_code' => 'NZD']]]]]]], 201);
+        }
+        if (str_contains($url, '/refund')) {
+            return $ok(['id' => 'PPREF' . (++$this->n), 'status' => 'COMPLETED'], 201);
+        }
+        if (str_contains($url, 'verify-webhook-signature')) {
+            $j = json_decode((string) $body, true);
+            return $ok(['verification_status' => $j['transmission_sig'] === 'good' ? 'SUCCESS' : 'FAILURE']);
+        }
+        return ['status' => 404, 'body' => '{}', 'json' => ['error' => ['message' => 'not mocked: ' . $url]]];
+    }
+}
+
+use App\Services\Payments\PaymentService;
+use App\Services\Payments\PayPalGateway;
+use App\Services\Payments\StripeGateway;
+
+echo "\nPayments\n";
+$api = new FakePaymentApi();
+$pay = new PaymentService([new StripeGateway($api), new PayPalGateway($api)]);
+$confirmedBooking = function (array $over = []) use ($request, $day) {
+    static $n = 0;
+    $slot = $n++; // a different free slot each time: 7 per day, spread over following days
+    $r = (new BookingService())->create($request(['time' => sprintf('%02d:00', 9 + $slot % 7), 'date' => (new DateTimeImmutable($day))->modify('+' . (3 + intdiv($slot, 7)) . ' days')->format('Y-m-d')] + $over), '1');
+    if (!$r['ok']) { throw new RuntimeException(json_encode($r)); }
+    (new BookingService())->adminAction((int) $r['booking']['id'], 'confirm', [], 1);
+    return (int) $r['booking']['id'];
+};
+$signStripe = fn (string $payload, int $t) => 't=' . $t . ',v1=' . hash_hmac('sha256', $t . '.' . $payload, 'whsec_test_secret');
+foreach (['booking_max_per_day' => '0', 'booking_pending_holds_slot' => '1', 'payments_deposit_percent' => '0'] as $k => $v) { Settings::set($k, $v); }
+
+test('payments off: no online payment offered', function () use ($pay, $confirmedBooking) {
+    Settings::set('payments_enabled', '0');
+    $id = $confirmedBooking();
+    eq([], $pay->activeGateways());
+    ok(!$pay->canPayOnline(PaymentService::payable('booking', $id)));
+    eq('not_required', Database::value('SELECT payment_status FROM bookings WHERE id = ?', [$id]));
+    Settings::set('payments_enabled', '1');
+});
+test('confirmed booking becomes unpaid and the confirmation email explains how to pay', function () use ($pay, $confirmedBooking) {
+    $id = $confirmedBooking();
+    eq('unpaid', Database::value('SELECT payment_status FROM bookings WHERE id = ?', [$id]));
+    eq(['stripe', 'paypal'], array_keys($pay->activeGateways()));
+    ok(str_contains($pay->instructions('booking', $id), 'Amount due: $95'));
+});
+test('Stripe checkout: amount from the server, NZD, then paid on return', function () use ($pay, $api, $confirmedBooking) {
+    $id = $confirmedBooking();
+    $r = $pay->startCheckout('booking', $id, 'stripe');
+    ok($r['ok'] && str_starts_with($r['url'], 'https://checkout.stripe.com/'), json_encode($r));
+    $req = end($api->requests);
+    ok(str_contains($req['body'], 'unit_amount%5D=9500') && str_contains($req['body'], 'currency%5D=nzd'), $req['body']);
+    ok(isset($req['headers']['Idempotency-Key']));
+    $payment = Database::fetch('SELECT * FROM payments WHERE booking_id = ? ORDER BY id DESC', [$id]);
+    eq('pending', $payment['status']);
+    ok(!$pay->handleReturn('stripe', (int) $payment['id'], 'forged', ['session_id' => $payment['provider_reference']])['ok'], 'bad signature rejected');
+    $res = $pay->handleReturn('stripe', (int) $payment['id'], PaymentService::sign((int) $payment['id']), ['session_id' => $payment['provider_reference']]);
+    ok($res['ok'], json_encode($res));
+    eq('paid', Database::value('SELECT payment_status FROM bookings WHERE id = ?', [$id]));
+    $again = $pay->handleReturn('stripe', (int) $payment['id'], PaymentService::sign((int) $payment['id']), ['session_id' => $payment['provider_reference']]);
+    ok($again['ok']);
+    eq(1, (int) Database::value("SELECT COUNT(*) FROM notification_logs WHERE template_key = 'payment_received' AND related_id = ?", [$id]), 'one receipt only');
+    eq(9500, PaymentService::paidCents('booking', $id));
+});
+test('Stripe webhook: verified, idempotent; forged or stale signatures rejected', function () use ($pay, $api, $confirmedBooking, $signStripe) {
+    $id = $confirmedBooking();
+    $pay->startCheckout('booking', $id, 'stripe');
+    $payment = Database::fetch('SELECT * FROM payments WHERE booking_id = ?', [$id]);
+    $payload = json_encode(['id' => 'evt_1', 'type' => 'checkout.session.completed', 'data' => ['object' => [
+        'id' => $payment['provider_reference'], 'payment_status' => 'paid', 'amount_total' => 9500, 'payment_intent' => 'pi_web']]]);
+    eq(400, $pay->handleWebhook('stripe', $payload, ['stripe-signature' => 't=' . time() . ',v1=deadbeef']));
+    eq(400, $pay->handleWebhook('stripe', $payload, ['stripe-signature' => $signStripe($payload, time() - 3600)]));
+    eq('unpaid', Database::value('SELECT payment_status FROM bookings WHERE id = ?', [$id]));
+    eq(200, $pay->handleWebhook('stripe', $payload, ['stripe-signature' => $signStripe($payload, time())]));
+    eq('paid', Database::value('SELECT payment_status FROM bookings WHERE id = ?', [$id]));
+    eq(200, $pay->handleWebhook('stripe', $payload, ['stripe-signature' => $signStripe($payload, time())]));
+    eq(1, (int) Database::value("SELECT COUNT(*) FROM payment_transactions WHERE provider_event_id = 'evt_1'"));
+    eq(9500, PaymentService::paidCents('booking', $id), 'not double counted');
+});
+test('deposit first, then the balance', function () use ($pay, $api, $confirmedBooking) {
+    Settings::set('payments_deposit_percent', '30');
+    $id = $confirmedBooking();
+    eq(2850, PaymentService::amountDueNow(PaymentService::payable('booking', $id)));
+    $pay->startCheckout('booking', $id, 'stripe');
+    $p = Database::fetch('SELECT * FROM payments WHERE booking_id = ?', [$id]);
+    eq('deposit', $p['kind']);
+    $pay->handleReturn('stripe', (int) $p['id'], PaymentService::sign((int) $p['id']), ['session_id' => $p['provider_reference']]);
+    eq('deposit_paid', Database::value('SELECT payment_status FROM bookings WHERE id = ?', [$id]));
+    eq(6650, PaymentService::amountDueNow(PaymentService::payable('booking', $id)), 'balance');
+    Settings::set('payments_deposit_percent', '0');
+});
+test('PayPal: order → approval → capture on return → paid', function () use ($pay, $api, $confirmedBooking) {
+    $id = $confirmedBooking();
+    $r = $pay->startCheckout('booking', $id, 'paypal');
+    ok($r['ok'] && str_contains($r['url'], 'sandbox.paypal.com'), json_encode($r));
+    $order = json_decode(end($api->requests)['body'], true);
+    eq('95.00', $order['purchase_units'][0]['amount']['value']);
+    eq('NZD', $order['purchase_units'][0]['amount']['currency_code']);
+    $p = Database::fetch('SELECT * FROM payments WHERE booking_id = ?', [$id]);
+    ok(!$pay->handleReturn('paypal', (int) $p['id'], PaymentService::sign((int) $p['id']), ['token' => 'SOME-OTHER-ORDER'])['ok'], 'mismatched order refused');
+    ok($pay->handleReturn('paypal', (int) $p['id'], PaymentService::sign((int) $p['id']), ['token' => $p['provider_reference']])['ok']);
+    eq('paid', Database::value('SELECT payment_status FROM bookings WHERE id = ?', [$id]));
+    ok(str_starts_with((string) Database::value('SELECT provider_payment_id FROM payments WHERE id = ?', [$p['id']]), 'CAP'));
+});
+test('refunds: partial then full; Stripe refund webhook does not double count', function () use ($pay, $api, $confirmedBooking, $signStripe) {
+    $id = $confirmedBooking();
+    $pay->startCheckout('booking', $id, 'stripe');
+    $p = Database::fetch('SELECT * FROM payments WHERE booking_id = ?', [$id]);
+    $pay->handleReturn('stripe', (int) $p['id'], PaymentService::sign((int) $p['id']), ['session_id' => $p['provider_reference']]);
+    $p = Database::fetch('SELECT * FROM payments WHERE id = ?', [$p['id']]);
+    ok(!$pay->refund((int) $p['id'], 99999, 'too much', 1)['ok']);
+    ok($pay->refund((int) $p['id'], 2000, 'Late start', 1)['ok']);
+    eq('partially_refunded', Database::value('SELECT payment_status FROM bookings WHERE id = ?', [$id]));
+    $echo = json_encode(['id' => 'evt_ref1', 'type' => 'charge.refunded', 'data' => ['object' => ['payment_intent' => $p['provider_payment_id'], 'amount_refunded' => 2000]]]);
+    eq(200, $pay->handleWebhook('stripe', $echo, ['stripe-signature' => $signStripe($echo, time())]));
+    eq(2000, (int) Database::value('SELECT refunded_cents FROM payments WHERE id = ?', [$p['id']]));
+    ok($pay->refund((int) $p['id'], 7500, 'Cancelled', 1)['ok']);
+    eq('refunded', Database::value('SELECT payment_status FROM bookings WHERE id = ?', [$id]));
+    eq(0, PaymentService::paidCents('booking', $id));
+});
+test('PayPal refund webhook is applied once', function () use ($pay, $api, $confirmedBooking) {
+    $id = $confirmedBooking();
+    $pay->startCheckout('booking', $id, 'paypal');
+    $p = Database::fetch('SELECT * FROM payments WHERE booking_id = ?', [$id]);
+    $pay->handleReturn('paypal', (int) $p['id'], PaymentService::sign((int) $p['id']), ['token' => $p['provider_reference']]);
+    $cap = Database::value('SELECT provider_payment_id FROM payments WHERE id = ?', [$p['id']]);
+    $event = json_encode(['id' => 'WH-EVT-1', 'event_type' => 'PAYMENT.CAPTURE.REFUNDED', 'resource' => ['id' => 'REF-X', 'amount' => ['value' => '10.00'],
+        'links' => [['rel' => 'up', 'href' => 'https://api.sandbox.paypal.com/v2/payments/captures/' . $cap]]]]);
+    $h = ['paypal-auth-algo' => 'SHA256withRSA', 'paypal-cert-url' => 'https://api.paypal.com/cert', 'paypal-transmission-id' => 't1', 'paypal-transmission-sig' => 'good', 'paypal-transmission-time' => 'now'];
+    eq(400, $pay->handleWebhook('paypal', $event, ['paypal-transmission-sig' => 'bad'] + $h));
+    eq(200, $pay->handleWebhook('paypal', $event, $h));
+    eq(200, $pay->handleWebhook('paypal', $event, $h));
+    eq(1000, (int) Database::value('SELECT refunded_cents FROM payments WHERE id = ?', [$p['id']]));
+});
+test('manual (bank transfer) payment and quotes needing an amount', function () use ($pay, $confirmedBooking) {
+    $id = $confirmedBooking();
+    ok($pay->recordManual('booking', $id, 9500, 'bank_transfer', 'ANZ', 1)['ok']);
+    eq('paid', Database::value('SELECT payment_status FROM bookings WHERE id = ?', [$id]));
+    $q = $confirmedBooking();
+    Database::update('bookings', ['pricing_type' => 'quote', 'price_cents' => null], ['id' => $q]);
+    PaymentService::recompute('booking', $q);
+    ok(!$pay->canPayOnline(PaymentService::payable('booking', $q)), 'quote has no amount yet');
+    ok(!$pay->startCheckout('booking', $q, 'stripe')['ok']);
+    Database::update('bookings', ['amount_due_cents' => 15000], ['id' => $q]);
+    eq(15000, PaymentService::amountDueNow(PaymentService::payable('booking', $q)));
+});
+test('pending booking cannot be paid yet', function () use ($pay, $request, $day) {
+    $r = (new BookingService())->create($request(['time' => '16:00', 'date' => (new DateTimeImmutable($day))->modify('+2 days')->format('Y-m-d')]), '1');
+    ok(!$pay->startCheckout('booking', (int) $r['booking']['id'], 'stripe')['ok']);
+});
+test('workshop place: per-person price × places, paid by card', function () use ($pay, $day) {
+    $eid = Database::insert('events', ['title' => 'Paid workshop', 'slug' => 'pw-' . uniqid(), 'starts_at' => "$day 19:00:00", 'ends_at' => "$day 20:00:00", 'status' => 'published', 'capacity' => 10, 'pricing_type' => 'per_person', 'price_cents' => 4500]);
+    $res = (new EventService())->register(EventService::find($eid), ['first_name' => 'A', 'last_name' => 'B', 'email' => 'w' . uniqid() . '@example.org', 'participants' => 2, 'accept_policies' => '1']);
+    $rid = (int) Database::value('SELECT id FROM event_registrations WHERE reference = ?', [$res['reference']]);
+    eq('unpaid', Database::value('SELECT payment_status FROM event_registrations WHERE id = ?', [$rid]));
+    eq(9000, PaymentService::amountDueNow(PaymentService::payable('registration', $rid)));
+    $pay->startCheckout('registration', $rid, 'stripe');
+    $p = Database::fetch('SELECT * FROM payments WHERE event_registration_id = ?', [$rid]);
+    $pay->handleReturn('stripe', (int) $p['id'], PaymentService::sign((int) $p['id']), ['session_id' => $p['provider_reference']]);
+    eq('paid', Database::value('SELECT payment_status FROM event_registrations WHERE id = ?', [$rid]));
+    ok(EventService::findRegistrationByToken($res['reference'], EventService::tokenFor($res['reference'])) !== null);
+    ok(EventService::findRegistrationByToken($res['reference'], str_repeat('0', 48)) === null);
+});
+test('signature helper rejects tampered payloads', function () {
+    $t = time();
+    $h = 't=' . $t . ',v1=' . hash_hmac('sha256', $t . '.{"a":1}', 'whsec_x');
+    ok(StripeGateway::verifySignature('{"a":1}', $h, 'whsec_x', $t));
+    ok(!StripeGateway::verifySignature('{"a":2}', $h, 'whsec_x', $t));
 });
 
 @unlink($tmp);

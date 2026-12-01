@@ -50,7 +50,8 @@ final class Router
             }
             $params = array_filter($m, 'is_string', ARRAY_FILTER_USE_KEY);
 
-            if ($request->isPost()) {
+            // Webhooks from payment providers carry their own signatures instead of a CSRF token.
+            if ($request->isPost() && !in_array('nocsrf', $route['middleware'], true)) {
                 Csrf::verifyRequest($request);
             }
             foreach ($route['middleware'] as $mw) {

@@ -38,6 +38,7 @@ $groups = [
         ['/admin/email-templates', 'Email templates', 'mail', 'owner', null],
     ],
     'Business' => [
+        ['/admin/payments', 'Payments', 'tag', 'admin', null],
         ['/admin/reports', 'Reports', 'chart', 'admin', null],
         ['/admin/settings/business', 'Settings', 'settings', 'owner', null],
         ['/admin/users', 'Admin users', 'shield', 'owner', null],
@@ -48,7 +49,7 @@ $isActive = static function (string $href) use ($path): bool {
         return $path === '/admin';
     }
     if ($href === '/admin/settings/business') {
-        return in_array($path, ['/admin/settings/business', '/admin/settings/booking', '/admin/settings/notifications', '/admin/settings/seo'], true);
+        return in_array($path, ['/admin/settings/business', '/admin/settings/booking', '/admin/settings/payments', '/admin/settings/notifications', '/admin/settings/seo'], true);
     }
     if ($href === '/admin/content') {
         return $path === '/admin/content' || in_array($path, ['/admin/settings/home', '/admin/settings/about', '/admin/settings/locations', '/admin/settings/policies'], true);

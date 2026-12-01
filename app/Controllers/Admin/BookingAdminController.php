@@ -89,6 +89,9 @@ final class BookingAdminController extends AdminController
             'emails' => Database::fetchAll("SELECT * FROM notification_logs WHERE related_type = 'booking' AND related_id = ? ORDER BY id DESC LIMIT 20", [$b['id']]),
             'clientBookings' => (int) Database::value('SELECT COUNT(*) FROM bookings WHERE client_id = ?', [$b['client_id']]),
             'conflicts' => $conflicts,
+            'pp' => \App\Services\Payments\PaymentService::payable('booking', (int) $b['id']),
+            'payments' => Database::fetchAll("SELECT * FROM payments WHERE booking_id = ? AND status NOT IN ('cancelled') ORDER BY created_at DESC", [$b['id']]),
+            'canPay' => (function () use ($b) { $s = new \App\Services\Payments\PaymentService(); return $s->canPayOnline(\App\Services\Payments\PaymentService::payable('booking', (int) $b['id'])); })(),
             'overlappingPending' => $overlappingPending,
         ]);
     }

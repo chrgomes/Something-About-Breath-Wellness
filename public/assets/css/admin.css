@@ -204,3 +204,9 @@ a.stat-card:hover { border-color: var(--blush-300); transform: translateY(-2px);
 
 /* Bootstrap heading classes default to weight 500; the system heading serif only has regular/bold. */
 .admin-h1, .h1, .h2, .h3, .h4 { font-weight: 400; }
+
+/* Payments */
+.refund-details summary { list-style: none; display: inline-block; }
+.refund-details summary::-webkit-details-marker { display: none; }
+.refund-details[open] .refund-form { position: absolute; right: 1rem; z-index: 10; width: 16rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .75rem; box-shadow: 0 8px 24px rgba(28, 25, 28, .12); text-align: left; }
+.admin-table td { position: relative; }

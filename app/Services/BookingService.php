@@ -5,6 +5,7 @@ namespace App\Services;
 
 use App\Core\Database;
 use App\Core\Validator;
+use App\Services\Payments\PaymentService;
 use DateTimeImmutable;
 use RuntimeException;
 
@@ -403,10 +404,12 @@ final class BookingService
                 return ['ok' => false, 'error' => 'Unknown action.'];
         }
 
+        PaymentService::recompute('booking', $bookingId);
         if ($template && $notify) {
             $fresh = self::find($bookingId);
             $manageUrl ??= in_array($fresh['status'], self::ACTIVE, true) ? $this->manageLink($bookingId) : null;
-            $vars = self::vars($fresh) + ['message' => $comment, 'manage_url' => (string) $manageUrl];
+            $vars = self::vars($fresh) + ['message' => $comment, 'manage_url' => (string) $manageUrl,
+                'payment_instructions' => in_array($template, ['booking_confirmed', 'booking_rescheduled'], true) ? (new PaymentService())->instructions('booking', $bookingId) : ''];
             $this->notifier->send($template, $fresh['email'], $vars, 'booking', $bookingId, self::details($fresh), $manageUrl);
         }
         return ['ok' => true, 'message' => self::actionMessage($action, $notify)];
@@ -453,7 +456,9 @@ final class BookingService
                 $reason = mb_substr(trim((string) ($in['reason'] ?? '')), 0, 500);
                 $this->setStatus($b, 'cancelled', 'client', null, $reason ?: 'Cancelled by client', ['cancelled_at' => date('Y-m-d H:i:s'), 'cancellation_reason' => $reason ?: null]);
                 $this->notifier->send('booking_cancelled', $b['email'], $vars + ['message' => ''], 'booking', $id, self::details($b));
-                $this->notifier->admin('admin_booking_cancelled', $vars + ['message' => $reason], 'booking', $id, self::details($b, true), absolute_url('/admin/bookings/' . $id));
+                PaymentService::recompute('booking', $id);
+                $paid = PaymentService::paidCents('booking', $id);
+                $this->notifier->admin('admin_booking_cancelled', $vars + ['message' => $reason . ($paid > 0 ? "\n\nThis client has paid " . money($paid) . ' — review a refund in Admin → Payments.' : '')], 'booking', $id, self::details($b, true), absolute_url('/admin/bookings/' . $id));
                 return ['ok' => true, 'message' => 'Your booking has been cancelled. A confirmation email is on its way.'];
 
             case 'reschedule':
@@ -589,6 +594,9 @@ final class BookingService
             'Participants' => (string) $b['participants'],
             'Price' => self::priceText($b),
         ];
+        if (($b['payment_status'] ?? 'not_required') !== 'not_required') {
+            $d['Payment'] = payment_status_label($b['payment_status']);
+        }
         if ($forAdmin) {
             $d['Client'] = $b['first_name'] . ' ' . $b['last_name'];
             $d['Email'] = $b['email'];

@@ -12,6 +12,7 @@ use App\Services\AvailabilityService;
 use App\Services\BookingService;
 use App\Services\Seo;
 use App\Services\Settings;
+use App\Services\Payments\PaymentService;
 use DateTimeImmutable;
 
 final class BookingController extends Controller
@@ -108,6 +109,7 @@ final class BookingController extends Controller
             'b' => $b,
             'token' => (string) $this->request->query('t'),
             'canCancel' => BookingService::clientCanCancel($b),
+            'pay' => self::paymentPanel('booking', (int) $b['id']),
             'seo' => Seo::build(['title' => 'Your booking ' . $b['reference'], 'robots' => 'noindex, nofollow']),
         ]);
     }
@@ -118,6 +120,21 @@ final class BookingController extends Controller
         $token = (string) $this->request->input('t');
         $result = (new BookingService())->clientAction($b, $this->request->str('action'), $this->request->all());
         Session::flash($result['ok'] ? 'status' : 'error', $result['message'] ?? $result['error']);
+        redirect('/booking/manage/' . rawurlencode($reference) . '?t=' . rawurlencode($token));
+    }
+
+    public function pay(string $reference): void
+    {
+        $b = $this->authorisedBooking($reference);
+        $token = (string) $this->request->input('t');
+        if (!RateLimiter::attempt('pay:' . ip_hash($this->request->ip()), 10, 600)) {
+            throw new HttpException(429);
+        }
+        $result = (new PaymentService())->startCheckout('booking', (int) $b['id'], $this->request->str('provider'));
+        if ($result['ok']) {
+            redirect($result['url']);
+        }
+        Session::flash('error', $result['error']);
         redirect('/booking/manage/' . rawurlencode($reference) . '?t=' . rawurlencode($token));
     }
 
@@ -133,6 +150,24 @@ final class BookingController extends Controller
             throw new HttpException(404, 'This booking link is not valid. Please use the link from your most recent email, or contact us.');
         }
         return $b;
+    }
+
+    /** Data for the "Payment" box on the client's private booking / registration page. */
+    public static function paymentPanel(string $type, int $id): ?array
+    {
+        $svc = new PaymentService();
+        $p = PaymentService::payable($type, $id);
+        if (!$p || !PaymentService::enabled() || ($p['paid_cents'] === 0 && ($p['total_cents'] === 0 || !$p['payable_status']))) {
+            return null;
+        }
+        return [
+            'payable' => $p,
+            'due_now' => PaymentService::amountDueNow($p),
+            'can_pay' => $svc->canPayOnline($p),
+            'gateways' => array_map(static fn ($g) => $g->label(), $svc->activeGateways()),
+            'bank' => PaymentService::bankTransferText($p),
+            'note' => Settings::get('payments_note'),
+        ];
     }
 
     /** @return array{0:array,1:string,2:?int} */

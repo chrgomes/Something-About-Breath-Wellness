@@ -12,6 +12,7 @@ final class Middleware
             'auth' => self::auth($request),
             'role' => self::role((string) $arg),
             'guest' => self::guest(),
+            'nocsrf' => null, // handled by the Router
             default => throw new \LogicException("Unknown middleware: $name"),
         };
     }

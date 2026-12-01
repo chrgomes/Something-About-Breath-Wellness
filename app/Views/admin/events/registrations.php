@@ -19,13 +19,23 @@
 <div class="panel">
 <?php if (!$rows): ?><div class="empty-admin"><?= icon('users') ?><p>No registrations yet.</p></div><?php else: ?>
     <div class="table-responsive"><table class="table align-middle mb-0 admin-table">
-        <thead><tr><th scope="col">Name</th><th scope="col">Contact</th><th scope="col">Places</th><th scope="col">Status</th><th scope="col">Registered</th><th scope="col">Change status</th></tr></thead>
+        <thead><tr><th scope="col">Name</th><th scope="col">Contact</th><th scope="col">Places</th><th scope="col">Status</th><th scope="col">Payment</th><th scope="col">Registered</th><th scope="col">Change status</th></tr></thead>
         <tbody><?php foreach ($rows as $r): ?>
             <tr>
                 <td><a href="/admin/clients/<?= (int) $r['client_id'] ?>"><?= e($r['first_name'] . ' ' . $r['last_name']) ?></a><br><code class="small"><?= e($r['reference']) ?></code><?php if ($r['message']): ?><br><span class="small text-muted"><?= e(str_limit($r['message'], 80)) ?></span><?php endif; ?></td>
                 <td class="small"><?= e($r['email']) ?><br><?= e((string) $r['phone']) ?></td>
                 <td><?= (int) $r['participants'] ?></td>
                 <td><?= status_badge($r['status']) ?></td>
+                <td><?= payment_status_badge($r['payment_status']) ?>
+                    <?php if (in_array($r['payment_status'], ['unpaid', 'deposit_paid'], true)): ?>
+                    <details class="mt-1"><summary class="small">Payment actions</summary>
+                        <form method="post" action="/admin/payments/request" class="mt-1"><?= csrf_field() ?><input type="hidden" name="type" value="registration"><input type="hidden" name="id" value="<?= (int) $r['id'] ?>"><button class="btn btn-sm btn-outline-primary w-100">Email payment link</button></form>
+                        <form method="post" action="/admin/payments/record" class="mt-1 d-flex gap-1"><?= csrf_field() ?><input type="hidden" name="type" value="registration"><input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
+                            <label class="visually-hidden" for="rp<?= (int) $r['id'] ?>">Amount</label><input class="form-control form-control-sm" id="rp<?= (int) $r['id'] ?>" name="amount" placeholder="$" inputmode="decimal" style="width:5rem" required>
+                            <label class="visually-hidden" for="rpm<?= (int) $r['id'] ?>">Method</label><select class="form-select form-select-sm" id="rpm<?= (int) $r['id'] ?>" name="method"><?php foreach (App\Services\Payments\PaymentService::MANUAL_METHODS as $k => $l): ?><option value="<?= $k ?>"><?= e($l) ?></option><?php endforeach; ?></select>
+                            <button class="btn btn-sm btn-outline-secondary">Record</button></form>
+                    </details>
+                    <?php endif; ?></td>
                 <td class="small"><?= e(format_datetime($r['created_at'])) ?></td>
                 <td>
                     <form method="post" action="/admin/events/<?= (int) $event['id'] ?>/registrations/<?= (int) $r['id'] ?>" class="d-flex gap-1">

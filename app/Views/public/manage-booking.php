@@ -41,6 +41,7 @@ $details = BookingService::details($b);
             </div>
 
             <div class="col-lg-5">
+                <?php if (!empty($pay)): ?><div class="mb-4"><?= App\Core\View::partial('partials/payment-panel', ['pay' => $pay, 'action' => '/booking/manage/' . rawurlencode($b['reference']) . '/pay', 'token' => $token]) ?></div><?php endif; ?>
                 <?php if (in_array($b['status'], ['pending', 'confirmed'], true)): ?>
                 <div class="detail-card mb-4">
                     <h2 class="h5">Request a different time</h2>

@@ -57,6 +57,7 @@ final class EventAdminController extends AdminController
             }
         }
         Database::update('event_registrations', ['status' => $status], ['id' => $reg['id']]);
+        \App\Services\Payments\PaymentService::recompute('registration', (int) $reg['id']);
 
         // Let a waitlisted person know they now have a place.
         if ($status === 'registered' && $reg['status'] === 'waitlisted') {

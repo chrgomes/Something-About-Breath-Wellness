@@ -515,3 +515,7 @@ main:focus { outline: none; }
 /* Landscape stripe: pounamu · harbour · kōwhai · pōhutukawa */
 .nz-stripe, .site-footer::before { background: linear-gradient(90deg, var(--pounamu) 0 25%, var(--harbour) 25% 50%, var(--kowhai) 50% 75%, var(--pohutukawa) 75% 100%); }
 .site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; }
+
+/* Payments */
+.payment-panel .pay-btn { padding: .8rem 1.2rem; }
+.payment-panel .icon { color: var(--pounamu); }

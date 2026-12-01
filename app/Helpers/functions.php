@@ -306,6 +306,24 @@ function status_badge(string $status): string
     return '<span class="badge rounded-pill status-badge text-bg-' . $cls . '">' . e($label) . '</span>';
 }
 
+function payment_status_label(string $status): string
+{
+    return [
+        'not_required' => 'No payment needed', 'unpaid' => 'Unpaid', 'deposit_paid' => 'Deposit paid', 'paid' => 'Paid',
+        'refunded' => 'Refunded', 'partially_refunded' => 'Partly refunded', 'pending' => 'Pending', 'succeeded' => 'Paid',
+        'failed' => 'Failed', 'cancelled' => 'Cancelled',
+    ][$status] ?? ucfirst(str_replace('_', ' ', $status));
+}
+
+function payment_status_badge(string $status): string
+{
+    $cls = [
+        'not_required' => 'light text-muted border', 'unpaid' => 'warning', 'deposit_paid' => 'info', 'paid' => 'success', 'succeeded' => 'success',
+        'refunded' => 'secondary', 'partially_refunded' => 'secondary', 'pending' => 'light text-muted border', 'failed' => 'danger', 'cancelled' => 'light text-muted border',
+    ][$status] ?? 'secondary';
+    return '<span class="badge rounded-pill status-badge text-bg-' . $cls . '">' . e(payment_status_label($status)) . '</span>';
+}
+
 function social_links(): array
 {
     $out = [];

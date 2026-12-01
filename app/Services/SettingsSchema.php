@@ -24,6 +24,7 @@ final class SettingsSchema
             'locations' => ['title' => 'Session locations', 'role' => 'admin', 'description' => 'In-home service area, travel fees and outdoor-session information.'],
             'booking' => ['title' => 'Booking rules', 'role' => 'admin', 'description' => 'Controls which times clients can request.'],
             'policies' => ['title' => 'Policy summaries', 'role' => 'admin', 'description' => 'Short summaries shown during booking. Full policies are edited under Website Content → Pages.'],
+            'payments' => ['title' => 'Payments', 'role' => 'owner', 'description' => 'Online payments by card (Stripe) and PayPal. API keys are kept in config/config.php on the server, never here.'],
             'notifications' => ['title' => 'Notifications', 'role' => 'owner', 'description' => 'Where notifications go. SMTP server credentials are kept in config/config.php on the server, not here.'],
             'seo' => ['title' => 'SEO & analytics', 'role' => 'owner', 'description' => 'Default search-engine text, social sharing image and optional analytics.'],
         ];
@@ -127,6 +128,14 @@ final class SettingsSchema
             'policy_booking_summary' => ['policies', 'Booking policy summary', 'textarea', '[Placeholder] Booking requests are confirmed by email. Please arrive (or be ready) five minutes before your session.'],
             'policy_cancellation_summary' => ['policies', 'Cancellation policy summary', 'textarea', '[Placeholder] Please give at least 24 hours’ notice to cancel or reschedule. Late cancellations may be charged in full.'],
             'policy_wellness_disclaimer' => ['policies', 'Wellness disclaimer (short)', 'textarea', 'Yoga and breathwork are wellness practices. They are not a substitute for medical advice, diagnosis or treatment. If you have a medical condition, are pregnant, or have questions about whether an activity is right for you, please consult a qualified healthcare professional before booking.'],
+
+            // ---------------- Payments ----------------
+            'payments_enabled' => ['payments', 'Accept online payments', 'bool', '0', 'Clients can pay confirmed bookings and workshop places online. Needs at least one provider below with keys in config/config.php.'],
+            'payments_stripe_enabled' => ['payments', 'Card payments (Stripe) — main payment option', 'bool', '1'],
+            'payments_paypal_enabled' => ['payments', 'PayPal — second payment option', 'bool', '1'],
+            'payments_deposit_percent' => ['payments', 'Deposit for private bookings (%)', 'number', '0', '0 = clients pay the full amount. For example 30 = a 30% deposit first, then the balance.'],
+            'payments_bank_details' => ['payments', 'Bank transfer details (optional)', 'textarea', '', 'Shown in emails and on the booking page as an alternative, e.g. "Account: Something About Breath, 12-3456-7890123-00." The booking reference is added automatically.'],
+            'payments_note' => ['payments', 'Note shown next to the payment buttons', 'text', '[Placeholder] Prices are in NZD.', 'For example whether prices include GST.'],
 
             // ---------------- Notifications ----------------
             'notify_admin_email' => ['notifications', 'Send booking & inquiry notifications to', 'email', 'hello@example.com'],

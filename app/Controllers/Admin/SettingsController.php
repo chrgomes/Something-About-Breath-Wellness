@@ -16,7 +16,7 @@ use App\Services\SettingsSchema;
 final class SettingsController extends AdminController
 {
     private const CONTENT_GROUPS = ['home', 'about', 'locations', 'policies'];
-    private const SETTINGS_GROUPS = ['business', 'booking', 'notifications', 'seo'];
+    private const SETTINGS_GROUPS = ['business', 'booking', 'payments', 'notifications', 'seo'];
 
     public function contentIndex(): void
     {
@@ -46,6 +46,16 @@ final class SettingsController extends AdminController
             'values' => $values,
             'tabs' => $tabs,
             'isContent' => $isContent,
+            'payments' => $group === 'payments' ? (function () {
+                $svc = new \App\Services\Payments\PaymentService();
+                $out = [];
+                foreach (['stripe' => 'Stripe', 'paypal' => 'PayPal'] as $k => $label) {
+                    $g = $svc->gateway($k);
+                    $out[$k] = ['label' => $label, 'configured' => $g->isConfigured(), 'mode' => $g->mode(), 'webhook' => absolute_url('/webhooks/' . $k),
+                        'webhook_secret' => $k === 'stripe' ? (string) Config::get('payments.stripe.webhook_secret') !== '' : (string) Config::get('payments.paypal.webhook_id') !== ''];
+                }
+                return $out;
+            })() : null,
             'mail' => $group === 'notifications' ? [
                 'driver' => Config::get('mail.driver'), 'host' => Config::get('mail.host'), 'port' => Config::get('mail.port'),
                 'from' => Config::get('mail.from_email'), 'user_set' => (string) Config::get('mail.username') !== '',

@@ -11,6 +11,7 @@ use App\Controllers\EventController;
 use App\Controllers\HomeController;
 use App\Controllers\LocationController;
 use App\Controllers\PageController;
+use App\Controllers\PaymentController;
 use App\Controllers\SeoController;
 use App\Controllers\ServiceController;
 use App\Controllers\SetupController;
@@ -47,6 +48,16 @@ $router->get('/api/booking/slots', [BookingController::class, 'apiSlots']);
 $router->post('/api/booking', [BookingController::class, 'store']);
 $router->get('/booking/manage/{reference}', [BookingController::class, 'manage']);
 $router->post('/booking/manage/{reference}', [BookingController::class, 'manageAction']);
+$router->post('/booking/manage/{reference}/pay', [BookingController::class, 'pay']);
+
+// Workshop registration page (private link) and payment
+$router->get('/events/registration/{reference}', [EventController::class, 'registration']);
+$router->post('/events/registration/{reference}/pay', [EventController::class, 'pay']);
+
+// Payments: return from Stripe/PayPal, cancel, and signed webhooks (no CSRF token: signatures are verified)
+$router->get('/payments/return/{provider}', [PaymentController::class, 'return']);
+$router->get('/payments/cancel', [PaymentController::class, 'cancel']);
+$router->post('/webhooks/{provider}', [PaymentController::class, 'webhook'], ['nocsrf']);
 
 // SEO
 $router->get('/sitemap.xml', [SeoController::class, 'sitemap']);
@@ -130,6 +141,12 @@ $router->group(['auth'], function ($r) {
         $r->get('/admin/events/{id}/registrations', [Admin\EventAdminController::class, 'registrations']);
         $r->get('/admin/events/{id}/registrations/export', [Admin\EventAdminController::class, 'export']);
         $r->post('/admin/events/{id}/registrations/{rid}', [Admin\EventAdminController::class, 'updateRegistration']);
+        $r->get('/admin/payments', [Admin\PaymentAdminController::class, 'index']);
+        $r->get('/admin/payments/export', [Admin\PaymentAdminController::class, 'export']);
+        $r->post('/admin/payments/record', [Admin\PaymentAdminController::class, 'record']);
+        $r->post('/admin/payments/request', [Admin\PaymentAdminController::class, 'request']);
+        $r->post('/admin/payments/amount', [Admin\PaymentAdminController::class, 'amount']);
+        $r->post('/admin/payments/{id}/refund', [Admin\PaymentAdminController::class, 'refund']);
         $r->get('/admin/reports', [Admin\ReportController::class, 'index']);
         $r->get('/admin/reports/export', [Admin\ReportController::class, 'export']);
     });

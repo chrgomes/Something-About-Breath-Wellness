@@ -81,7 +81,11 @@ final class EventService
         });
 
         if ($result['ok']) {
+            $regId = (int) Database::value('SELECT id FROM event_registrations WHERE reference = ?', [$result['reference']]);
+            \App\Services\Payments\PaymentService::recompute('registration', $regId);
+            $payNote = $result['status'] === 'registered' ? (new \App\Services\Payments\PaymentService())->instructions('registration', $regId) : '';
             $vars = self::vars($event) + [
+                'payment_instructions' => $payNote,
                 'client_first_name' => trim((string) $in['first_name']),
                 'client_name' => trim($in['first_name'] . ' ' . $in['last_name']),
                 'client_email' => trim((string) $in['email']),
@@ -99,6 +103,24 @@ final class EventService
     public static function tokenFor(string $reference): string
     {
         return substr(hash_hmac('sha256', 'event-manage|' . $reference, (string) Config::get('app.secret')), 0, 48);
+    }
+
+    public static function manageUrl(string $reference): string
+    {
+        return absolute_url('/events/registration/' . rawurlencode($reference) . '?t=' . self::tokenFor($reference));
+    }
+
+    /** Registration (with event + client) for a private link, or null if the token is wrong. */
+    public static function findRegistrationByToken(string $reference, string $token): ?array
+    {
+        if (!preg_match('/^[a-f0-9]{48}$/', $token)) {
+            return null;
+        }
+        $r = Database::fetch(
+            'SELECT r.*, c.first_name, c.last_name, c.email FROM event_registrations r JOIN clients c ON c.id = r.client_id WHERE r.reference = ?',
+            [$reference]
+        );
+        return $r && hash_equals($r['manage_token_hash'], hash('sha256', $token)) ? $r : null;
     }
 
     public static function find(int $id): ?array

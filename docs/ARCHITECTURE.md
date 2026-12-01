@@ -11,7 +11,8 @@
 | 5 Clients & events | Client profiles/notes/history/export, events, registrations, capacity, waiting list | Done |
 | 6 Email & automation | SMTP, templates, notification log, reminders & housekeeping cron | Done |
 | 7 Launch | Tests, deployment docs, checklists | Done — owner content & hosting remain |
-| Future | Online payments (schema + interface ready), consent-based wellness intake form, calendar sync (ICS), 2FA for admins | Not started |
+| 8 Payments | Stripe Checkout + PayPal Orders v2 (hosted pages), deposits, manual payments, refunds, signed webhooks, admin Payments page | Done — needs live keys |
+| Future | Consent-based wellness intake form, calendar sync (ICS), 2FA for admins | Not started |
 
 ## 2. Directory structure
 
@@ -25,7 +26,7 @@ wellness/
 │   │   └── Admin/               admin controllers (ResourceController = generic CRUD)
 │   ├── Services/                business logic: AvailabilityService, BookingService, EventService, Notifier,
 │   │                            Mailer (SMTP), UploadService, Seo, Settings(+Schema), Resources, Migrator,
-│   │                            Payments/ (future)
+│   │                            Payments/ (PaymentService, StripeGateway, PayPalGateway, HttpClient)
 │   ├── Helpers/                 functions.php (escaping, formatting, URLs), Icons (inline SVG)
 │   └── Views/                   layouts/, partials/, public/, admin/, emails/, errors/
 ├── config/                      config.example.php → config.php (secrets; git-ignored)
@@ -77,6 +78,8 @@ erDiagram
     service_categories ||--o{ testimonials : about
     services ||--o{ testimonials : about
 ```
+
+Payments: `payments` (one row per checkout attempt or manual payment; belongs to a booking or an event registration), `refunds`, `payment_transactions` (processed webhook events, for idempotency). `bookings.amount_due_cents` overrides the estimate; `bookings.payment_status` and `event_registrations.payment_status` are always recomputed from `payments`.
 
 Standalone tables: `settings` (key/value grouped: business, home, about, locations, booking, policies,
 notifications, seo), `seo_settings` (per fixed page), `pages`, `faqs`, `contact_inquiries`,
@@ -163,6 +166,7 @@ pending / confirmed / reschedule_requested ──cancel──▶ cancelled   (by
 | Error leakage | Generic error pages; details only with `app.debug`; logs in `storage/logs` |
 | CSV injection | Exports neutralise leading `= + - @` |
 | Spam | Honeypot fields, minimum time-on-form, rate limiting |
+| Payments | Hosted checkouts (no card data on this server), server-side amounts, signed return links, webhook signature verification + event idempotency, keys only in config, CSP form-action limited to Stripe/PayPal |
 
 ## 8. Privacy (New Zealand)
 

@@ -37,6 +37,7 @@ $error = Session::getFlash('error');
                         <div class="alert alert-success" role="status" tabindex="-1" data-autofocus>
                             <?php if ($registered['status'] === 'registered'): ?>
                                 <strong>You’re registered!</strong> Your reference is <strong><?= e($registered['reference']) ?></strong>. A confirmation email is on its way.
+                                <?php if (!empty($registered['url']) && App\Services\Payments\PaymentService::enabled() && $event['price_cents'] && $event['pricing_type'] !== 'free'): ?><a class="btn btn-primary btn-pill btn-sm mt-2" href="<?= e($registered['url']) ?>#payment">Pay for your place now</a><?php endif; ?>
                             <?php else: ?>
                                 <strong>You’re on the waiting list.</strong> Reference <strong><?= e($registered['reference']) ?></strong>. I’ll email you if a place opens up.
                             <?php endif; ?>

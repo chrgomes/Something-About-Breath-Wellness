@@ -123,6 +123,10 @@ $durationMin = (int) ((strtotime($b['ends_at']) - strtotime($b['starts_at'])) / 
         </section>
         <?php endif; ?>
 
+        <?php if (App\Services\Payments\PaymentService::enabled() || $payments): ?>
+            <?= App\Core\View::partial('admin/payments/panel', ['pp' => $pp, 'payments' => $payments, 'canPay' => $canPay, 'amountOverride' => $b['amount_due_cents']]) ?>
+        <?php endif; ?>
+
         <section class="panel mb-4" id="notes">
             <div class="panel__head"><h2 class="panel__title">Private notes</h2></div>
             <div class="panel__body">

@@ -53,6 +53,26 @@ return [
         'timeout'    => 15,
     ],
 
+    // Online payments. Turn them on in Admin → Settings → Payments once keys are set here.
+    // Use TEST keys until everything is checked, then swap in LIVE keys. Never commit real keys.
+    'payments' => [
+        'stripe' => [
+            // Dashboard → Developers → API keys. sk_test_... (test) or sk_live_... (live).
+            // A restricted key with write access to Checkout Sessions and Refunds is recommended.
+            'secret_key'     => '',
+            // Dashboard → Developers → Webhooks → your endpoint → Signing secret (whsec_...).
+            'webhook_secret' => '',
+        ],
+        'paypal' => [
+            // developer.paypal.com → Apps & Credentials → your REST app.
+            'mode'          => 'sandbox',   // 'sandbox' or 'live'
+            'client_id'     => '',
+            'client_secret' => '',
+            // The ID PayPal shows for the webhook you create for this site (used to verify notifications).
+            'webhook_id'    => '',
+        ],
+    ],
+
     'security' => [
         'session_name'        => 'wellness_sid',
         'session_idle_minutes'=> 60,     // admin is signed out after this much inactivity

@@ -18,6 +18,7 @@ Everything below is currently placeholder content and is editable in the admin �
 - [ ] FAQs, first journal post, workshops — *FAQs, Journal, Workshops & events*
 - [ ] Photos: natural-light images of practice, spaces, outdoors (≥1600px wide for hero), with alt text — *Media library*
 - [ ] SMTP account and DNS (SPF/DKIM/DMARC), domain, hosting credentials
+- [ ] Stripe account (NZ) and PayPal Business account; decide deposit %, whether prices include GST, bank transfer details — see docs/PAYMENTS.md
 - [ ] Optional: GA4 ID, Search Console code, price range — *Settings → SEO & analytics*
 
 ## B. Testing checklist
@@ -46,6 +47,14 @@ Manual (repeat on desktop Chrome/Safari/Firefox, iPhone Safari, Android Chrome, 
 - [ ] Group capacity min/max; per-person price; event full → waiting list; promoting from waitlist emails client
 - [ ] Reminder arrives after cron runs
 
+**Payments** (test keys first)
+- [ ] Stripe test card 4242 4242 4242 4242: booking shows Paid, receipt + admin emails arrive, webhook delivery is 200 in Stripe
+- [ ] PayPal sandbox payment: same checks
+- [ ] Deposit: first payment is the deposit, balance payable afterwards
+- [ ] Cancel on the Stripe/PayPal page returns to the booking with "not charged"
+- [ ] Partial and full refund from Admin → Payments; refund appears in Stripe/PayPal
+- [ ] Record a bank transfer; workshop place payment; quote booking needs an amount before it can be paid
+
 **Admin**
 - [ ] Login, logout, idle timeout, forgot/reset password, lockout after repeated failures
 - [ ] Editor cannot open bookings/clients/settings (403); admin cannot open settings/users
@@ -64,6 +73,7 @@ Manual (repeat on desktop Chrome/Safari/Firefox, iPhone Safari, Android Chrome, 
 - [ ] Section A complete; no "[Placeholder]" badges anywhere (dashboard "Before launch" card is empty)
 - [ ] `config.php`: `env=production`, `debug=false`, correct `url`, `force_https=true`, strong unique `secret`, `setup_key` blank
 - [ ] SMTP working (test email), SPF/DKIM/DMARC set
+- [ ] Payments switched to LIVE keys and live webhooks (Settings → Payments shows mode live); one small real payment + refund
 - [ ] Cron job created and verified (check `storage/logs/app-*.log` for "cron:")
 - [ ] SEO: *Hide site from search engines* **off**; titles/descriptions reviewed; sitemap submitted to Search Console; Google Business Profile links to the site
 - [ ] Analytics only after consent (banner appears when GA4 ID is set)

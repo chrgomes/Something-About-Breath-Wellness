@@ -80,13 +80,20 @@ Set in `config/config.php` (never in the database):
 - Test: Admin → Email templates → any template → **Send test to me**; check Admin → Notification log.
 - If SMTP is blocked on your plan, `'driver' => 'mail'` uses GoDaddy's local relay (less reliable).
 
+## 6b. Online payments (Stripe & PayPal)
+
+Follow [PAYMENTS.md](PAYMENTS.md): add the Stripe and PayPal keys and webhook secrets to `config/config.php`,
+create the webhooks pointing at `https://YOUR-DOMAIN/webhooks/stripe` and `/webhooks/paypal`, then turn payments on
+in Admin → Settings → Payments. Test with test/sandbox keys before switching to live keys.
+
 ## 7. Cron (reminders & housekeeping)
 
 cPanel → **Cron Jobs** → every 15 minutes:
 ```
 */15 * * * * /usr/local/bin/php /home/USERNAME/wellness_app/cli/cron.php >/dev/null 2>&1
 ```
-It sends appointment reminders (Booking rules → reminder hours), marks past events completed and purges
+It sends appointment reminders (Booking rules → reminder hours), marks past events completed, cancels abandoned
+online checkouts and purges
 expired rate-limit rows, old reset tokens and notification logs older than 18 months.
 (Check the PHP path with `which php` in Terminal; GoDaddy often uses `/usr/local/bin/php` or `/opt/cpanel/ea-php82/root/usr/bin/php`.)
 
